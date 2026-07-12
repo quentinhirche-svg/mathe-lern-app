@@ -11,16 +11,20 @@ function App() {
     const saved = localStorage.getItem('selectedGrade');
     return saved ? Number(saved) : 2;
   });
+  const [gradePromptOpen, setGradePromptOpen] = useState(() => !localStorage.getItem('selectedGrade'));
   const [lessons, setLessons] = useState(() => {
     const saved = localStorage.getItem('customLessons');
     return saved ? JSON.parse(saved) : initialLessons;
   });
-  const [currentView, setCurrentView] = useState('lessons');
+  const [currentView, setCurrentView] = useState('welcome');
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [currentTask, setCurrentTask] = useState(null);
   const [score, setScore] = useState(0);
   const [totalTasks, setTotalTasks] = useState(0);
   const [showCertificate, setShowCertificate] = useState(false);
+  const [challengeMode, setChallengeMode] = useState(false);
+  const [challengeScore, setChallengeScore] = useState(0);
+  const [challengeRound, setChallengeRound] = useState(0);
   const [rewards, setRewards] = useState(() => {
     const saved = localStorage.getItem('learningRewards');
     return saved ? JSON.parse(saved) : { stars: 0, stickers: 0 };
@@ -46,6 +50,70 @@ function App() {
     setCurrentView('quiz');
     setScore(0);
     setTotalTasks(0);
+    setChallengeMode(false);
+    setChallengeScore(0);
+    setChallengeRound(0);
+  };
+
+  const handleSelectGrade = (grade) => {
+    setSelectedGrade(grade);
+    setGradePromptOpen(false);
+    setCurrentView('lessons');
+    localStorage.setItem('selectedGrade', String(grade));
+  };
+
+  const handleAnswered = (isCorrect, difficulty) => {
+    const nextTotalTasks = totalTasks + 1;
+    const nextScore = isCorrect ? score + 1 : score;
+    recordAnswer(selectedLesson.id, isCorrect, difficulty);
+    setTotalTasks(nextTotalTasks);
+    setScore(nextScore);
+
+    if (challengeMode) {
+      setChallengeScore(prev => prev + (isCorrect ? 1 : 0));
+      setChallengeRound(prev => prev + 1);
+    }
+
+    if (nextTotalTasks >= 5) {
+      const rewardText = nextScore >= 4
+        ? '🎉 Super! Du hast einen Sticker verdient!'
+        : '⭐ Gut gemacht! Ein neuer Stern ist dein Lohn!';
+      setRewards(prev => ({
+        stars: prev.stars + 1,
+        stickers: prev.stickers + (nextScore >= 4 ? 1 : 0)
+      }));
+      setLastReward(rewardText);
+      setTimeout(() => {
+        setCurrentView('lessons');
+        setTimeout(() => setLastReward(null), 3500);
+      }, 1800);
+    } else {
+      setTimeout(() => {
+        setCurrentTask(generateRandomTask(selectedLesson));
+      }, 1500);
+    }
+  };
+
+  const startChallenge = () => {
+    const challengeLesson = {
+      ...gradeFilteredLessons[0],
+      title: 'Wettkampf: Kind gegen Eltern',
+      description: 'Ein besonders kniffliges Rätsel für einen spannenden Duellkampf.',
+      tasks: [
+        { id: 1, question: 'Ein Kind hat 24 Euro. Es kauft 3 Bücher à 6 Euro. Wie viel bleibt übrig?', options: ['6', '8', '10'], correct: 1, explanation: '3 × 6 = 18, 24 - 18 = 6' },
+        { id: 2, question: 'Ein Vater hat 3 Pakete mit je 8 Äpfeln. Das Kind hat 15. Wer hat mehr?', options: ['Kind', 'Vater', 'Gleich viel'], correct: 1, explanation: '3 × 8 = 24, also hat der Vater mehr' },
+        { id: 3, question: 'Wenn ein Satz ein Problem erklärt, welches Wort passt am besten?', options: ['Antwort', 'Frage', 'Lösung'], correct: 2, explanation: 'Eine Lösung ist die Antwort auf ein Problem' },
+        { id: 4, question: 'Warum ist das Verständnis von Textaufgaben wichtig?', options: ['Weil man dann besser rechnen kann', 'Weil man dann schneller laufen kann', 'Weil man dann singen kann'], correct: 0, explanation: 'Textaufgaben erfordern Logik und Verständnis' }
+      ]
+    };
+    setSelectedLesson(challengeLesson);
+    setCurrentTask(challengeLesson.tasks[0]);
+    setCurrentView('quiz');
+    setScore(0);
+    setTotalTasks(0);
+    setChallengeMode(true);
+    setChallengeScore(0);
+    setChallengeRound(0);
   };
 
   const handleAnswered = (isCorrect, difficulty) => {
@@ -110,9 +178,10 @@ function App() {
 
   return (
     <div style={styles.app}>
-      <header style={styles.header}>
-        <h1 style={styles.headerTitle}>🌈 Lern-App Sachsen</h1>
-        <p style={styles.headerSubtitle}>Für Kinder der Klassen 2 und 5 in Mathe, Deutsch, Sachkunde und Englisch – mit bunten, spielerischen Aufgaben</p>
+      {currentView !== 'welcome' && (
+        <header style={styles.header}>
+          <h1 style={styles.headerTitle}>🌈 Lern-App Sachsen</h1>
+          <p style={styles.headerSubtitle}>Für Kinder der Klassen 2 und 5 in Mathe, Deutsch, Sachkunde und Englisch – mit bunten, spielerischen Aufgaben</p>
         {weakAreas.length > 0 && (
           <div style={styles.supportBanner}>
             <strong>Förderhinweis:</strong> Wir empfehlen besonders Inhalte für {supportFocus} und wiederholen schwache Bereiche wie {weakAreas.map(area => area.title).join(', ')}.
@@ -122,6 +191,9 @@ function App() {
           Eltern-Tipp: Die App mischt einfache, mittlere und schwierige Aufgaben automatisch und baut gezielt an den schwächsten Punkten auf.
         </div>
         <div style={styles.actionRow}>
+          <button onClick={startChallenge} style={styles.challengeBtn}>
+            ⚔️ Kind gegen Eltern
+          </button>
           <button onClick={() => setShowCertificate(prev => !prev)} style={styles.certificateBtn}>
             🏅 Zertifikat ansehen
           </button>
@@ -135,41 +207,70 @@ function App() {
         </div>
         <div style={styles.gradeToggle}>
           <button
-            onClick={() => setSelectedGrade(2)}
+            onClick={() => handleSelectGrade(2)}
             style={{ ...styles.gradeBtn, ...(selectedGrade === 2 ? styles.gradeBtnActive : {}) }}
           >
             Klasse 2
           </button>
           <button
-            onClick={() => setSelectedGrade(5)}
+            onClick={() => handleSelectGrade(5)}
             style={{ ...styles.gradeBtn, ...(selectedGrade === 5 ? styles.gradeBtnActive : {}) }}
           >
             Klasse 5
           </button>
         </div>
-        <div style={styles.navButtons}>
-          <button
-            onClick={() => setCurrentView('lessons')}
-            style={{ ...styles.navBtn, ...(currentView === 'lessons' ? styles.navBtnActive : {}) }}
-          >
-            📚 Lektionen
-          </button>
-          <button
-            onClick={() => setCurrentView('progress')}
-            style={{ ...styles.navBtn, ...(currentView === 'progress' ? styles.navBtnActive : {}) }}
-          >
-            📊 Fortschritt
-          </button>
-          <button
-            onClick={addAdaptiveLesson}
-            style={styles.navBtn}
-          >
-            ✨ Neue Inhalte
-          </button>
-        </div>
-      </header>
+          <div style={styles.navButtons}>
+            <button
+              onClick={() => setCurrentView('lessons')}
+              style={{ ...styles.navBtn, ...(currentView === 'lessons' ? styles.navBtnActive : {}) }}
+            >
+              📚 Lektionen
+            </button>
+            <button
+              onClick={() => setCurrentView('progress')}
+              style={{ ...styles.navBtn, ...(currentView === 'progress' ? styles.navBtnActive : {}) }}
+            >
+              📊 Fortschritt
+            </button>
+            <button
+              onClick={() => setCurrentView('collection')}
+              style={{ ...styles.navBtn, ...(currentView === 'collection' ? styles.navBtnActive : {}) }}
+            >
+              🎁 Sammlung
+            </button>
+            <button
+              onClick={addAdaptiveLesson}
+              style={styles.navBtn}
+            >
+              ✨ Neue Inhalte
+            </button>
+          </div>
+        </header>
+      )}
 
       <main style={styles.main}>
+        {currentView === 'welcome' && (
+          <div style={styles.welcomeCard}>
+            <div style={styles.welcomeEmoji}>🌟📚✨</div>
+            <h2 style={styles.welcomeTitle}>Hallo, Lernheld!</h2>
+            <p style={styles.welcomeText}>Bereit für ein neues Abenteuer? Hier warten Mathe, Deutsch, Sachkunde und Englisch auf dich.</p>
+            <button onClick={() => setGradePromptOpen(true)} style={styles.startBtn}>Los geht's!</button>
+          </div>
+        )}
+
+        {gradePromptOpen && (
+          <div style={styles.modalBackdrop}>
+            <div style={styles.modalCard}>
+              <h2 style={styles.modalTitle}>Für welche Klasse möchtest du lernen?</h2>
+              <p style={styles.modalText}>Wähle Klasse 2 oder Klasse 5 und starte direkt mit passenden Aufgaben.</p>
+              <div style={styles.modalButtons}>
+                <button onClick={() => handleSelectGrade(2)} style={styles.modalBtn}>Klasse 2</button>
+                <button onClick={() => handleSelectGrade(5)} style={styles.modalBtn}>Klasse 5</button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {currentView === 'lessons' && (
           <>
             {lastReward && (
@@ -209,7 +310,7 @@ function App() {
               </button>
               <h2 style={styles.quizTitle}>{selectedLesson.title}</h2>
               <div style={styles.scoreDisplay}>
-                {score}/{totalTasks}
+                {challengeMode ? `${challengeScore}/${challengeRound || 0}` : `${score}/${totalTasks}`}
               </div>
             </div>
             <Quiz
@@ -227,6 +328,28 @@ function App() {
             lessons={gradeFilteredLessons}
           />
         )}
+
+        {currentView === 'collection' && (
+          <div style={styles.collectionCard}>
+            <h2 style={styles.collectionTitle}>🎁 Deine Sammelkarte</h2>
+            <p style={styles.collectionText}>Hier sammeln sich deine Sterne und Sticker für jeden Lernabschnitt.</p>
+            <div style={styles.collectionGrid}>
+              <div style={styles.collectionBox}>
+                <div style={styles.collectionIcon}>⭐</div>
+                <h3 style={styles.collectionBoxTitle}>Sterne</h3>
+                <p style={styles.collectionBoxValue}>{rewards.stars}</p>
+              </div>
+              <div style={styles.collectionBox}>
+                <div style={styles.collectionIcon}>🎯</div>
+                <h3 style={styles.collectionBoxTitle}>Sticker</h3>
+                <p style={styles.collectionBoxValue}>{rewards.stickers}</p>
+              </div>
+            </div>
+            <div style={styles.collectionFooter}>
+              <span>✨ Weiter so – jede Runde bringt neue Belohnungen.</span>
+            </div>
+          </div>
+        )}
       </main>
     </div>
   );
@@ -235,11 +358,11 @@ function App() {
 const styles = {
   app: {
     minHeight: '100vh',
-    backgroundColor: '#f4f8ff',
+    backgroundColor: '#f7fbff',
     fontFamily: 'Arial, sans-serif'
   },
   header: {
-    background: 'linear-gradient(135deg, #2f80ed 0%, #56ccf2 100%)',
+    background: 'linear-gradient(135deg, #6ec5ff 0%, #8dd3ff 100%)',
     color: '#fff',
     padding: '24px 20px',
     boxShadow: '0 4px 10px rgba(0,0,0,0.15)'
@@ -261,7 +384,7 @@ const styles = {
     margin: '0 auto 8px auto',
     padding: '10px 14px',
     borderRadius: '999px',
-    backgroundColor: 'rgba(255,255,255,0.24)',
+    backgroundColor: 'rgba(255,255,255,0.32)',
     textAlign: 'center',
     fontSize: '15px',
     boxShadow: '0 2px 6px rgba(0,0,0,0.12)'
@@ -271,7 +394,7 @@ const styles = {
     margin: '0 auto 12px auto',
     padding: '10px 14px',
     borderRadius: '10px',
-    backgroundColor: 'rgba(255,255,255,0.28)',
+    backgroundColor: 'rgba(255,255,255,0.34)',
     textAlign: 'center',
     fontSize: '14px',
     boxShadow: '0 2px 6px rgba(0,0,0,0.12)'
@@ -292,12 +415,21 @@ const styles = {
     fontWeight: 'bold',
     color: '#fff'
   },
+  challengeBtn: {
+    padding: '10px 16px',
+    border: 'none',
+    borderRadius: '999px',
+    backgroundColor: '#7b61ff',
+    color: '#fff',
+    cursor: 'pointer',
+    fontWeight: 'bold'
+  },
   certificateBtn: {
     padding: '10px 16px',
     border: 'none',
     borderRadius: '999px',
-    backgroundColor: '#ffd166',
-    color: '#5b3c00',
+    backgroundColor: '#ffe58f',
+    color: '#6d4c00',
     cursor: 'pointer',
     fontWeight: 'bold'
   },
@@ -305,7 +437,7 @@ const styles = {
     padding: '10px 16px',
     border: 'none',
     borderRadius: '999px',
-    backgroundColor: '#ff6b6b',
+    backgroundColor: '#ff8e8e',
     color: '#fff',
     cursor: 'pointer',
     fontWeight: 'bold'
@@ -356,6 +488,96 @@ const styles = {
     maxWidth: '1200px',
     margin: '0 auto',
     padding: '20px'
+  },
+  modalBackdrop: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1000,
+    padding: '20px'
+  },
+  modalCard: {
+    backgroundColor: '#fff',
+    borderRadius: '20px',
+    padding: '28px',
+    maxWidth: '420px',
+    width: '100%',
+    textAlign: 'center',
+    boxShadow: '0 12px 28px rgba(0,0,0,0.2)'
+  },
+  modalTitle: {
+    margin: '0 0 8px 0',
+    color: '#2c3e50'
+  },
+  modalText: {
+    margin: '0 0 16px 0',
+    color: '#5d6d7e'
+  },
+  modalButtons: {
+    display: 'flex',
+    gap: '12px',
+    justifyContent: 'center',
+    flexWrap: 'wrap'
+  },
+  modalBtn: {
+    padding: '12px 18px',
+    border: 'none',
+    borderRadius: '999px',
+    backgroundColor: '#2f80ed',
+    color: '#fff',
+    cursor: 'pointer',
+    fontWeight: 'bold',
+    fontSize: '16px'
+  },
+  collectionCard: {
+    background: 'linear-gradient(135deg, #fdf2ff 0%, #e8f0ff 100%)',
+    borderRadius: '20px',
+    padding: '24px',
+    textAlign: 'center',
+    boxShadow: '0 8px 20px rgba(0,0,0,0.08)'
+  },
+  collectionTitle: {
+    margin: '0 0 8px 0',
+    color: '#4b2e83'
+  },
+  collectionText: {
+    margin: '0 0 16px 0',
+    color: '#5d6d7e'
+  },
+  collectionGrid: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '16px',
+    flexWrap: 'wrap',
+    marginBottom: '16px'
+  },
+  collectionBox: {
+    backgroundColor: '#fff',
+    borderRadius: '16px',
+    padding: '20px',
+    minWidth: '140px',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.06)'
+  },
+  collectionIcon: {
+    fontSize: '32px',
+    marginBottom: '6px'
+  },
+  collectionBoxTitle: {
+    margin: '0 0 4px 0',
+    color: '#2c3e50'
+  },
+  collectionBoxValue: {
+    margin: 0,
+    fontSize: '28px',
+    fontWeight: 'bold',
+    color: '#2f80ed'
+  },
+  collectionFooter: {
+    color: '#7a4f00',
+    fontWeight: 'bold'
   },
   rewardBanner: {
     background: 'linear-gradient(135deg, #ffef9f 0%, #ffd166 100%)',

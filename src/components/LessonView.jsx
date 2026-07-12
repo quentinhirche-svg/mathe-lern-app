@@ -69,7 +69,7 @@ const styles = {
     padding: '10px 0'
   },
   heroCard: {
-    background: 'linear-gradient(135deg, #fff6c2 0%, #ffe082 100%)',
+    background: 'linear-gradient(135deg, #fffde7 0%, #ffe082 100%)',
     borderRadius: '20px',
     padding: '24px',
     marginBottom: '20px',
@@ -94,7 +94,7 @@ const styles = {
   },
   categoryBtn: {
     padding: '10px 18px',
-    backgroundColor: '#ecf0f1',
+    backgroundColor: '#f5f9ff',
     border: 'none',
     borderRadius: '999px',
     cursor: 'pointer',
