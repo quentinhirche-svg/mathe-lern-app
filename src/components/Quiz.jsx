@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const Quiz = ({ task, onAnswered, showExplanation = false }) => {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [answered, setAnswered] = useState(false);
   const [showExpl, setShowExpl] = useState(false);
+
+  useEffect(() => {
+    setSelectedAnswer(null);
+    setAnswered(false);
+    setShowExpl(false);
+  }, [task?.question, task?.correct]);
 
   const handleAnswer = (index) => {
     if (answered) return;

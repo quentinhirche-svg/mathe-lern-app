@@ -51,10 +51,44 @@ export const useSpacedRepetition = () => {
     });
   };
 
+  const getWeakAreas = (lessons) => {
+    const entries = lessons
+      .map(lesson => ({
+        lesson,
+        data: progress[lesson.id]
+      }))
+      .filter(entry => entry.data);
+
+    const weakAreas = entries
+      .map(entry => ({
+        id: entry.lesson.id,
+        title: entry.lesson.title,
+        subject: entry.lesson.subject,
+        successRate: entry.data.successRate || 0,
+        attempts: entry.data.attempts || 0
+      }))
+      .sort((a, b) => a.successRate - b.successRate)
+      .slice(0, 3);
+
+    return weakAreas;
+  };
+
+  const getSupportFocus = (lessons) => {
+    const weakAreas = getWeakAreas(lessons);
+    if (!weakAreas.length) return 'Mathe';
+
+    const weakest = weakAreas[0];
+    if (weakest.subject === 'Deutsch') return 'Deutsch';
+    if (weakest.subject === 'Sachkunde') return 'Sachkunde';
+    return 'Mathe';
+  };
+
   return {
     progress,
     recordAnswer,
     getDueForReview,
-    getSuccessRate: (lessonId) => progress[lessonId]?.successRate || 0
+    getSuccessRate: (lessonId) => progress[lessonId]?.successRate || 0,
+    getWeakAreas,
+    getSupportFocus
   };
 };

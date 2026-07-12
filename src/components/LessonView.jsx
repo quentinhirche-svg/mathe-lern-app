@@ -1,37 +1,31 @@
 import React, { useState } from 'react';
 
 const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedSubject, setSelectedSubject] = useState('Alle');
 
-  const categories = [...new Set(lessons.map(l => l.category))];
-  const filteredLessons = selectedCategory 
-    ? lessons.filter(l => l.category === selectedCategory)
-    : lessons;
+  const subjects = ['Alle', ...new Set(lessons.map(l => l.subject))];
+  const filteredLessons = selectedSubject === 'Alle'
+    ? lessons
+    : lessons.filter(l => l.subject === selectedSubject);
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.title}>🎓 Wähle eine Lektion</h2>
+      <div style={styles.heroCard}>
+        <h2 style={styles.title}>🎓 Wähle dein nächstes Abenteuer</h2>
+        <p style={styles.subtitle}>Lerne spaßig in Mathe, Deutsch und Sachkunde – passend für Klasse 2 und 5.</p>
+      </div>
 
       <div style={styles.categoryFilter}>
-        <button 
-          onClick={() => setSelectedCategory(null)}
-          style={{
-            ...styles.categoryBtn,
-            ...(selectedCategory === null ? styles.categoryBtnActive : {})
-          }}
-        >
-          Alle
-        </button>
-        {categories.map(cat => (
+        {subjects.map(subject => (
           <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
+            key={subject}
+            onClick={() => setSelectedSubject(subject)}
             style={{
               ...styles.categoryBtn,
-              ...(selectedCategory === cat ? styles.categoryBtnActive : {})
+              ...(selectedSubject === subject ? styles.categoryBtnActive : {})
             }}
           >
-            {cat}
+            {subject}
           </button>
         ))}
       </div>
@@ -40,8 +34,8 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
         {filteredLessons.map(lesson => {
           const isDueForReview = dueForReview.includes(lesson.id);
           return (
-            <div 
-              key={lesson.id} 
+            <div
+              key={lesson.id}
               onClick={() => onSelectLesson(lesson)}
               style={{
                 ...styles.lessonCard,
@@ -49,6 +43,7 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
               }}
             >
               {isDueForReview && <div style={styles.dueLabel}>⏰ Wiederholen!</div>}
+              <div style={styles.subjectBadge}>{lesson.subject}</div>
               <h3 style={styles.lessonTitle}>{lesson.title}</h3>
               <p style={styles.lessonDesc}>{lesson.description}</p>
               <div style={styles.gradeLabel}>Klasse {lesson.grade}</div>
@@ -62,33 +57,43 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
 
 const styles = {
   container: {
-    padding: '20px'
+    padding: '10px 0'
   },
-  title: {
-    fontSize: '32px',
-    color: '#2c3e50',
+  heroCard: {
+    background: 'linear-gradient(135deg, #fff6c2 0%, #ffe082 100%)',
+    borderRadius: '20px',
+    padding: '24px',
     marginBottom: '20px',
     textAlign: 'center'
+  },
+  title: {
+    fontSize: '28px',
+    color: '#2c3e50',
+    marginBottom: '8px'
+  },
+  subtitle: {
+    color: '#5d6d7e',
+    fontSize: '16px'
   },
   categoryFilter: {
     display: 'flex',
     gap: '10px',
-    marginBottom: '30px',
+    marginBottom: '24px',
     justifyContent: 'center',
     flexWrap: 'wrap'
   },
   categoryBtn: {
-    padding: '10px 20px',
+    padding: '10px 18px',
     backgroundColor: '#ecf0f1',
     border: 'none',
-    borderRadius: '20px',
+    borderRadius: '999px',
     cursor: 'pointer',
-    fontSize: '16px',
+    fontSize: '15px',
     fontWeight: 'bold',
     transition: 'all 0.3s ease'
   },
   categoryBtnActive: {
-    backgroundColor: '#3498db',
+    backgroundColor: '#2f80ed',
     color: '#fff'
   },
   lessonGrid: {
@@ -98,19 +103,16 @@ const styles = {
   },
   lessonCard: {
     backgroundColor: '#fff',
-    border: '3px solid #3498db',
-    borderRadius: '15px',
+    border: '3px solid #2f80ed',
+    borderRadius: '16px',
     padding: '20px',
     cursor: 'pointer',
     transition: 'all 0.3s ease',
     position: 'relative',
-    ':hover': {
-      transform: 'translateY(-5px)',
-      boxShadow: '0 8px 12px rgba(0,0,0,0.1)'
-    }
+    boxShadow: '0 4px 8px rgba(0,0,0,0.05)'
   },
   lessonCardDue: {
-    backgroundColor: '#fffacd',
+    backgroundColor: '#fff8dc',
     borderColor: '#f39c12'
   },
   dueLabel: {
@@ -124,6 +126,16 @@ const styles = {
     fontSize: '12px',
     fontWeight: 'bold'
   },
+  subjectBadge: {
+    display: 'inline-block',
+    backgroundColor: '#eaf4ff',
+    color: '#2f80ed',
+    padding: '4px 10px',
+    borderRadius: '999px',
+    fontSize: '12px',
+    fontWeight: 'bold',
+    marginBottom: '10px'
+  },
   lessonTitle: {
     fontSize: '20px',
     color: '#2c3e50',
@@ -132,11 +144,12 @@ const styles = {
   lessonDesc: {
     color: '#7f8c8d',
     marginBottom: '15px',
-    fontSize: '14px'
+    fontSize: '14px',
+    minHeight: '42px'
   },
   gradeLabel: {
     display: 'inline-block',
-    backgroundColor: '#3498db',
+    backgroundColor: '#2f80ed',
     color: '#fff',
     padding: '5px 10px',
     borderRadius: '5px',

@@ -1,10 +1,10 @@
-# 🧮 Mathe-Lern-App
+# 📘 Lern-App Sachsen
 
-Eine interaktive Lern-App für Mathematik in der 1. und 2. Klasse der Grundschule (Sachsen, Deutschland).
+Eine einfache, kindgerechte Lern-App für Kinder der Klassen 2 und 5 in Sachsen mit Aufgaben aus Mathe, Deutsch und Sachkunde.
 
 ## ✨ Features
 
-- 📚 **Interaktive Lektionen** - Mathematik nach dem Lehrplan Sachsen
+- 📚 **Interaktive Lektionen** - Für Mathe, Deutsch und Sachkunde
 - ✅ **Automatische Erfolgskontrollen** - Mit direktem Feedback
 - 🔄 **Intelligente Wiederholungen** - Spaced Repetition System
 - 📊 **Fortschrittsanzeige** - Visueller Überblick über den Lernfortschritt
@@ -12,19 +12,13 @@ Eine interaktive Lern-App für Mathematik in der 1. und 2. Klasse der Grundschul
 - 💾 **Lokale Speicherung** - Fortschritt wird im Browser gespeichert
 - 📱 **Responsive Design** - Funktioniert auf Tablets und PCs
 
-## 📋 Mathematische Inhalte (Klasse 1-2)
+## 📋 Lerninhalte
 
 ### Aktuelle Lektionen:
-1. **Addition im Zahlenraum bis 10**
-2. **Subtraktion im Zahlenraum bis 10**
-3. **Zahlenraum bis 20**
-
-### Geplant:
-- Addition/Subtraktion bis 100
-- Grundlagen Multiplikation und Division
-- Geometrische Formen
-- Zeitkonzepte
-- Längen und Gewichte
+- Mathe: Zahlen bis 100, Malreihen und Teile
+- Mathe: Große Zahlen rechnen
+- Deutsch: Silben und Wörter, Satzzeichen und Nomen
+- Sachkunde: Wetter und Jahreszeiten, Sachsen entdecken
 
 ## 🚀 Installation und Start
 
