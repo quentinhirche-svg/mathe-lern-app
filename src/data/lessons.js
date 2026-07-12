@@ -127,16 +127,16 @@ export const initialLessons = [
   },
   {
     id: 7,
-    title: "Sachsen entdecken",
+    title: "Sachsen und Bayern entdecken",
     subject: "Sachkunde",
     category: "Region",
-    description: "Lerne etwas über Orte, Natur und Tiere in Sachsen.",
+    description: "Lerne etwas über Orte, Natur und Tiere in Sachsen und Bayern.",
     grade: 5,
     tasks: [
       { id: 1, question: "Warum ist Dresden eine wichtige Stadt in Sachsen?", options: ["Weil es die Hauptstadt ist", "Weil es am Meer liegt", "Weil es ganz klein ist"], correct: 0, explanation: "Dresden ist die Hauptstadt von Sachsen" },
       { id: 2, question: "Welcher Fluss fließt durch Sachsen?", options: ["Nil", "Elbe", "Rhein"], correct: 1, explanation: "Die Elbe ist ein wichtiger Fluss in Sachsen" },
-      { id: 3, question: "Warum leben viele Tiere im Wald?", options: ["Weil es dort Schutz und Nahrung gibt", "Weil es dort immer heiß ist", "Weil es dort kein Wasser gibt"], correct: 0, explanation: "Wälder bieten Nahrung und Schutz" },
-      { id: 4, question: "Welche Rohstoffgewinnung ist in Sachsen historisch wichtig?", options: ["Kohle", "Gold", "Salz"], correct: 0, explanation: "Kohle ist ein wichtiger Rohstoff in Sachsen" }
+      { id: 3, question: "Welche Stadt ist die Hauptstadt von Bayern?", options: ["Leipzig", "München", "Köln"], correct: 1, explanation: "München ist die Hauptstadt von Bayern" },
+      { id: 4, question: "Welcher Bundesstaat ist besonders bekannt für die Alpen?", options: ["Bayern", "Sachsen", "Berlin"], correct: 0, explanation: "Bayern ist bekannt für die Alpen" }
     ]
   },
   {
@@ -180,6 +180,62 @@ export const initialLessons = [
       { id: 3, question: "Which word is a school item?", options: ["book", "tree", "river"], correct: 0, explanation: "A book is a school item." },
       { id: 4, question: "What does 'please' mean?", options: ["bitte", "danke", "nein"], correct: 0, explanation: "Please means bitte." }
     ]
+  },
+  {
+    id: 14,
+    title: "Zeit und Geld",
+    subject: "Mathe",
+    category: "Alltag",
+    description: "Löse Aufgaben zu Uhrzeit, Geld und kleinen Sachaufgaben.",
+    grade: 2,
+    tasks: [
+      { id: 1, question: "Die Uhr zeigt 3:00. In einer Stunde ist es ...", options: ["2:00", "4:00", "5:00"], correct: 1, explanation: "Eine Stunde später ist es 4:00." },
+      { id: 2, question: "Ein Eis kostet 2 Euro. Zwei Eiswaffeln kosten ...", options: ["3 Euro", "4 Euro", "5 Euro"], correct: 1, explanation: "2 + 2 = 4 Euro." },
+      { id: 3, question: "Mara hat 10 Euro. Sie gibt 3 Euro aus. Wie viel bleibt übrig?", options: ["6 Euro", "7 Euro", "8 Euro"], correct: 1, explanation: "10 - 3 = 7 Euro." },
+      { id: 4, question: "Wie viele Viertelstunden sind in 1 Stunde?", options: ["2", "3", "4"], correct: 2, explanation: "Vier Viertelstunden sind eine Stunde." }
+    ]
+  },
+  {
+    id: 15,
+    title: "Lesetext und Satzbau",
+    subject: "Deutsch",
+    category: "Lesen",
+    description: "Lese einen kurzen Text und ordne Sätze richtig zu.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "Welcher Satz passt zu einem Bericht?", options: ["Es war ein sonniger Tag.", "Der Hund lief im Park.", "Die Kinder spielten im Garten."], correct: 2, explanation: "Ein Bericht beschreibt ein Geschehen." },
+      { id: 2, question: "Welches Wort ist ein Adjektiv?", options: ["rot", "laufen", "Mädchen"], correct: 0, explanation: "rot beschreibt etwas und ist ein Adjektiv." },
+      { id: 3, question: "Welcher Satz ist korrekt?", options: ["Wir gehen in die Schule.", "Wir gehen in die Schule", "Wir gehen in die Schule!"], correct: 0, explanation: "Ein Aussagesatz endet mit einem Punkt." },
+      { id: 4, question: "Was ist die Aufgabe eines Lesetextes?", options: ["Etwas erklären", "Nur singen", "Nur springen"], correct: 0, explanation: "Ein Lesetext informiert oder erklärt etwas." }
+    ]
+  },
+  {
+    id: 16,
+    title: "Sätze und Kommunikation",
+    subject: "Englisch",
+    category: "Sätze",
+    description: "Lerne einfache englische Sätze und kurze Gespräche.",
+    grade: 2,
+    tasks: [
+      { id: 1, question: "Which sentence is correct?", options: ["I am happy.", "I happy am.", "I am happy!"], correct: 0, explanation: "This is a correct simple sentence." },
+      { id: 2, question: "What do you say when you meet someone?", options: ["Hello!", "Goodbye!", "Sleep!"], correct: 0, explanation: "Hello is a common greeting." },
+      { id: 3, question: "How do you ask for a name?", options: ["What is your name?", "My name is blue.", "I am a book."], correct: 0, explanation: "This is the right question for asking someone's name." },
+      { id: 4, question: "Which answer fits 'How are you?'", options: ["I am fine.", "A red apple.", "The sun is yellow."], correct: 0, explanation: "I am fine is a good answer to how are you." }
+    ]
+  },
+  {
+    id: 17,
+    title: "Dialoge und Alltag",
+    subject: "Englisch",
+    category: "Kommunikation",
+    description: "Übe Fragen, Antworten und kurze Gespräche im Alltag.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "What do you say when you want to be polite?", options: ["Please.", "Apple.", "House."], correct: 0, explanation: "Please is a polite word." },
+      { id: 2, question: "Which sentence is a good question?", options: ["Where is the school?", "The school is big.", "School is nice."], correct: 0, explanation: "This asks for information and is a real question." },
+      { id: 3, question: "How do you answer 'What is your name?'", options: ["My name is Anna.", "Blue is my name.", "Book is my name."], correct: 0, explanation: "This is a correct introduction." },
+      { id: 4, question: "What is a good reply to 'Thank you'?", options: ["You're welcome.", "Bye-bye.", "Red."], correct: 0, explanation: "You're welcome is a polite response." }
+    ]
   }
 ];
 
@@ -210,7 +266,8 @@ const getCurriculumTemplates = (subject, grade) => {
             { question: 'What is your name?', options: ['Mein Name ist...', 'Ich bin müde', 'Das ist ein Hund'], correct: 0, explanation: 'This is a common question about your name.' },
             { question: 'What is a cat?', options: ['a color', 'an animal', 'a car'], correct: 1, explanation: 'A cat is an animal.' },
             { question: 'How do you say "Hallo"?', options: ['Hello', 'Goodbye', 'Please'], correct: 0, explanation: 'Hello means Hallo.' },
-            { question: 'Which animal can fly?', options: ['bird', 'fish', 'dog'], correct: 0, explanation: 'A bird can fly.' }
+            { question: 'Which animal can fly?', options: ['bird', 'fish', 'dog'], correct: 0, explanation: 'A bird can fly.' },
+            { question: 'How do you answer "How are you?"?', options: ['I am fine.', 'The sky is blue.', 'A dog is small.'], correct: 0, explanation: 'I am fine is a natural response.' }
           ]
         }
       ];
@@ -234,7 +291,8 @@ const getCurriculumTemplates = (subject, grade) => {
           { question: 'Which word means "schön"?', options: ['beautiful', 'table', 'chair'], correct: 0, explanation: 'beautiful means schön.' },
           { question: 'What do you say at the end of a question?', options: ['.', '!', '?'], correct: 2, explanation: 'A question ends with a question mark.' },
           { question: 'Which word is a family member?', options: ['mother', 'book', 'window'], correct: 0, explanation: 'mother is a family member.' },
-          { question: 'What does "thank you" mean?', options: ['bitte', 'danke', 'tschüss'], correct: 1, explanation: 'thank you means danke.' }
+          { question: 'What does "thank you" mean?', options: ['bitte', 'danke', 'tschüss'], correct: 1, explanation: 'thank you means danke.' },
+          { question: 'What is a polite reply to "Thank you"?', options: ['You are welcome.', 'Blue sky.', 'A dog.', ], correct: 0, explanation: 'You are welcome is a polite reply.' }
         ]
       }
     ];

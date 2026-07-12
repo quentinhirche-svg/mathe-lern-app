@@ -62,38 +62,6 @@ function App() {
     localStorage.setItem('selectedGrade', String(grade));
   };
 
-  const handleAnswered = (isCorrect, difficulty) => {
-    const nextTotalTasks = totalTasks + 1;
-    const nextScore = isCorrect ? score + 1 : score;
-    recordAnswer(selectedLesson.id, isCorrect, difficulty);
-    setTotalTasks(nextTotalTasks);
-    setScore(nextScore);
-
-    if (challengeMode) {
-      setChallengeScore(prev => prev + (isCorrect ? 1 : 0));
-      setChallengeRound(prev => prev + 1);
-    }
-
-    if (nextTotalTasks >= 5) {
-      const rewardText = nextScore >= 4
-        ? '🎉 Super! Du hast einen Sticker verdient!'
-        : '⭐ Gut gemacht! Ein neuer Stern ist dein Lohn!';
-      setRewards(prev => ({
-        stars: prev.stars + 1,
-        stickers: prev.stickers + (nextScore >= 4 ? 1 : 0)
-      }));
-      setLastReward(rewardText);
-      setTimeout(() => {
-        setCurrentView('lessons');
-        setTimeout(() => setLastReward(null), 3500);
-      }, 1800);
-    } else {
-      setTimeout(() => {
-        setCurrentTask(generateRandomTask(selectedLesson));
-      }, 1500);
-    }
-  };
-
   const startChallenge = () => {
     const challengeLesson = {
       ...gradeFilteredLessons[0],
@@ -122,6 +90,11 @@ function App() {
     recordAnswer(selectedLesson.id, isCorrect, difficulty);
     setTotalTasks(nextTotalTasks);
     setScore(nextScore);
+
+    if (challengeMode) {
+      setChallengeScore(prev => prev + (isCorrect ? 1 : 0));
+      setChallengeRound(prev => prev + 1);
+    }
 
     if (nextTotalTasks >= 5) {
       const rewardText = nextScore >= 4
@@ -176,6 +149,20 @@ function App() {
     }
   };
 
+  const errorTips = [
+    { type: 'Rechenfehler', tip: 'Tipp: Rechne erst mit kleinen Schritten und prüfe die Zahlen noch einmal.' },
+    { type: 'Textverständnis', tip: 'Tipp: Markiere wichtige Wörter im Satz, bevor du antwortest.' },
+    { type: 'Satzbau', tip: 'Tipp: Achte auf Großschreibung, Satzzeichen und ein klares Verb.' }
+  ];
+
+  const weeklyPlan = [
+    'Montag: 10 Minuten Mathe und 1 Sachaufgabe',
+    'Dienstag: 10 Minuten Deutsch mit Satzbau',
+    'Mittwoch: 10 Minuten Englisch mit einfachen Sätzen',
+    'Donnerstag: 10 Minuten Wiederholung mit Eltern',
+    'Freitag: 10 Minuten Quiz und kleine Belohnung'
+  ];
+
   return (
     <div style={styles.app}>
       {currentView !== 'welcome' && (
@@ -205,6 +192,11 @@ function App() {
           <span>⭐ Sterne: {rewards.stars}</span>
           <span>🎯 Sticker: {rewards.stickers}</span>
         </div>
+        {challengeMode && (
+          <div style={styles.challengeBanner}>
+            ⚔️ Wettkampfstand: Kind {challengeScore} · Eltern {Math.max(0, challengeRound - challengeScore)}
+          </div>
+        )}
         <div style={styles.gradeToggle}>
           <button
             onClick={() => handleSelectGrade(2)}
@@ -345,6 +337,30 @@ function App() {
                 <p style={styles.collectionBoxValue}>{rewards.stickers}</p>
               </div>
             </div>
+            <div style={styles.supportCard}>
+              <h3 style={styles.supportTitle}>🧠 Hilfe bei Fehlerarten</h3>
+              {errorTips.map(item => (
+                <div key={item.type} style={styles.supportItem}>
+                  <strong>{item.type}:</strong> {item.tip}
+                </div>
+              ))}
+            </div>
+            <div style={styles.weeklyCard}>
+              <h3 style={styles.supportTitle}>📅 Wochenplan für Zuhause</h3>
+              {weeklyPlan.map(item => (
+                <div key={item} style={styles.supportItem}>{item}</div>
+              ))}
+            </div>
+            <div style={styles.parentOverview}>
+              <h3 style={styles.supportTitle}>👪 Eltern-Übersicht</h3>
+              <p style={styles.overviewText}>Hier seht ihr auf einen Blick, was diese Woche geübt wird und wo euer Kind Unterstützung braucht.</p>
+              <ul style={styles.overviewList}>
+                <li>Klasse: {selectedGrade}</li>
+                <li>Starker Fokus: {supportFocus}</li>
+                <li>Schwache Bereiche: {weakAreas.length ? weakAreas.map(w => w.title).join(', ') : 'Noch keine Daten'}</li>
+                <li>Fortschritt: {overallProgress}% richtige Antworten</li>
+              </ul>
+            </div>
             <div style={styles.collectionFooter}>
               <span>✨ Weiter so – jede Runde bringt neue Belohnungen.</span>
             </div>
@@ -414,6 +430,17 @@ const styles = {
     marginBottom: '12px',
     fontWeight: 'bold',
     color: '#fff'
+  },
+  challengeBanner: {
+    maxWidth: '520px',
+    margin: '0 auto 12px auto',
+    padding: '10px 14px',
+    borderRadius: '999px',
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    textAlign: 'center',
+    fontWeight: 'bold',
+    color: '#fff',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.12)'
   },
   challengeBtn: {
     padding: '10px 16px',
@@ -574,6 +601,51 @@ const styles = {
     fontSize: '28px',
     fontWeight: 'bold',
     color: '#2f80ed'
+  },
+  supportCard: {
+    backgroundColor: '#fff',
+    borderRadius: '16px',
+    padding: '18px',
+    margin: '16px auto',
+    maxWidth: '700px',
+    textAlign: 'left',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.06)'
+  },
+  weeklyCard: {
+    backgroundColor: '#f8fff1',
+    borderRadius: '16px',
+    padding: '18px',
+    margin: '16px auto',
+    maxWidth: '700px',
+    textAlign: 'left',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.06)'
+  },
+  parentOverview: {
+    backgroundColor: '#fff5e6',
+    borderRadius: '16px',
+    padding: '18px',
+    margin: '16px auto',
+    maxWidth: '700px',
+    textAlign: 'left',
+    boxShadow: '0 4px 10px rgba(0,0,0,0.06)'
+  },
+  overviewText: {
+    margin: '0 0 12px 0',
+    color: '#5d6d7e'
+  },
+  overviewList: {
+    margin: 0,
+    paddingLeft: '20px',
+    color: '#2f3f52',
+    lineHeight: 1.7
+  },
+  supportTitle: {
+    margin: '0 0 10px 0',
+    color: '#2c3e50'
+  },
+  supportItem: {
+    marginBottom: '6px',
+    color: '#5d6d7e'
   },
   collectionFooter: {
     color: '#7a4f00',
