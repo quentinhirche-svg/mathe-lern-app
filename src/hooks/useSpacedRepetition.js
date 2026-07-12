@@ -83,12 +83,18 @@ export const useSpacedRepetition = () => {
     return 'Mathe';
   };
 
+  const resetProgress = () => {
+    setProgress({});
+    localStorage.removeItem('mathProgress');
+  };
+
   return {
     progress,
     recordAnswer,
     getDueForReview,
     getSuccessRate: (lessonId) => progress[lessonId]?.successRate || 0,
     getWeakAreas,
-    getSupportFocus
+    getSupportFocus,
+    resetProgress
   };
 };
