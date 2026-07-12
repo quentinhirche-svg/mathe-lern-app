@@ -7,10 +7,24 @@ export const initialLessons = [
     description: "Übe Addition und Subtraktion mit kleinen Zahlen.",
     grade: 2,
     tasks: [
-      { id: 1, question: "23 + 14 = ?", options: [35, 37, 39], correct: 1, explanation: "23 + 14 = 37" },
-      { id: 2, question: "48 - 12 = ?", options: [34, 36, 38], correct: 1, explanation: "48 - 12 = 36" },
-      { id: 3, question: "7 + 8 = ?", options: [14, 15, 16], correct: 1, explanation: "7 + 8 = 15" },
-      { id: 4, question: "30 - 7 = ?", options: [21, 22, 23], correct: 2, explanation: "30 - 7 = 23" }
+      { id: 1, question: "Lina hat 18 Murmeln. Sie bekommt 7 dazu. Wie viele Murmeln hat sie dann?", options: [23, 24, 25], correct: 1, explanation: "18 + 7 = 25" },
+      { id: 2, question: "Im Bus sind 32 Kinder. 14 steigen aus. Wie viele bleiben im Bus?", options: [16, 18, 20], correct: 1, explanation: "32 - 14 = 18" },
+      { id: 3, question: "Ein Paket wiegt 24 kg. Ein zweites Paket wiegt 16 kg. Wie viel wiegen beide zusammen?", options: [38, 40, 42], correct: 1, explanation: "24 + 16 = 40" },
+      { id: 4, question: "Mia hat 30 Euro. Sie kauft ein Buch für 13 Euro. Wie viel Geld bleibt übrig?", options: [15, 16, 17], correct: 1, explanation: "30 - 13 = 17" }
+    ]
+  },
+  {
+    id: 10,
+    title: "Wiederholung Klasse 1",
+    subject: "Mathe",
+    category: "Wiederholung",
+    description: "Kleines Wiederholen mit Zahlen, Mengen und einfachen Rechenaufgaben.",
+    grade: 1,
+    tasks: [
+      { id: 1, question: "8 + 5 = ?", options: [11, 12, 13], correct: 1, explanation: "8 + 5 = 13" },
+      { id: 2, question: "Welche Zahl kommt nach 14?", options: [13, 15, 16], correct: 1, explanation: "Nach 14 kommt 15" },
+      { id: 3, question: "10 - 4 = ?", options: [5, 6, 7], correct: 1, explanation: "10 - 4 = 6" },
+      { id: 4, question: "Welcher Wert ist größer?", options: [7, 9, 8], correct: 1, explanation: "9 ist größer als 7" }
     ]
   },
   {
@@ -21,10 +35,10 @@ export const initialLessons = [
     description: "Lerne das kleine Einmaleins und einfache Teilaufgaben.",
     grade: 2,
     tasks: [
-      { id: 1, question: "3 × 4 = ?", options: [10, 11, 12], correct: 2, explanation: "3 mal 4 ist 12" },
-      { id: 2, question: "12 : 3 = ?", options: [3, 4, 5], correct: 1, explanation: "12 geteilt durch 3 ergibt 4" },
-      { id: 3, question: "2 × 6 = ?", options: [10, 12, 14], correct: 1, explanation: "2 mal 6 ist 12" },
-      { id: 4, question: "8 : 2 = ?", options: [3, 4, 6], correct: 1, explanation: "8 geteilt durch 2 ergibt 4" }
+      { id: 1, question: "In 4 Kartons liegen je 6 Äpfel. Wie viele Äpfel sind das insgesamt?", options: [20, 24, 28], correct: 1, explanation: "4 × 6 = 24" },
+      { id: 2, question: "18 Bonbons werden gleichmäßig auf 3 Kinder verteilt. Wie viele bekommt jedes Kind?", options: [5, 6, 7], correct: 1, explanation: "18 : 3 = 6" },
+      { id: 3, question: "Ein Regal hat 5 Reihen mit je 7 Büchern. Wie viele Bücher sind das?", options: [30, 35, 40], correct: 1, explanation: "5 × 7 = 35" },
+      { id: 4, question: "24 Kekse werden auf 4 Teller verteilt. Wie viele Kekse liegen auf jedem Teller?", options: [5, 6, 8], correct: 1, explanation: "24 : 4 = 6" }
     ]
   },
   {
@@ -35,10 +49,24 @@ export const initialLessons = [
     description: "Übe Addition und Subtraktion mit Zahlen bis 1000.",
     grade: 5,
     tasks: [
-      { id: 1, question: "245 + 136 = ?", options: [371, 381, 391], correct: 1, explanation: "245 + 136 = 381" },
-      { id: 2, question: "600 - 275 = ?", options: [325, 335, 345], correct: 0, explanation: "600 - 275 = 325" },
-      { id: 3, question: "128 + 47 = ?", options: [165, 175, 185], correct: 1, explanation: "128 + 47 = 175" },
-      { id: 4, question: "500 - 118 = ?", options: [372, 382, 392], correct: 2, explanation: "500 - 118 = 382" }
+      { id: 1, question: "Ein Fußballstadion hat 248 Sitzplätze. Am Samstag kommen 137 weitere Besucher dazu. Wie viele Besucher sind es insgesamt?", options: [375, 385, 395], correct: 1, explanation: "248 + 137 = 385" },
+      { id: 2, question: "Ein Bus hat 600 Plätze. 275 Plätze sind schon besetzt. Wie viele Plätze sind noch frei?", options: [325, 335, 345], correct: 0, explanation: "600 - 275 = 325" },
+      { id: 3, question: "In einer Klasse sind 128 Kinder. 47 kommen noch dazu. Wie viele Kinder sind dann in der Klasse?", options: [165, 175, 185], correct: 1, explanation: "128 + 47 = 175" },
+      { id: 4, question: "Ein Fahrrad kostet 500 Euro. Es wird um 118 Euro reduziert. Wie viel kostet es dann?", options: [372, 382, 392], correct: 2, explanation: "500 - 118 = 382" }
+    ]
+  },
+  {
+    id: 11,
+    title: "Wiederholung Klasse 4",
+    subject: "Mathe",
+    category: "Wiederholung",
+    description: "Übe größere Zahlen, Rechenwege und einfache Textaufgaben.",
+    grade: 4,
+    tasks: [
+      { id: 1, question: "276 + 149 = ?", options: [415, 425, 435], correct: 1, explanation: "276 + 149 = 425" },
+      { id: 2, question: "500 - 238 = ?", options: [252, 262, 272], correct: 1, explanation: "500 - 238 = 262" },
+      { id: 3, question: "Was ist 3 × 7?", options: [20, 21, 22], correct: 1, explanation: "3 mal 7 ist 21" },
+      { id: 4, question: "Welche Zahl ist die Hälfte von 24?", options: [10, 12, 14], correct: 1, explanation: "Die Hälfte von 24 ist 12" }
     ]
   },
   {
@@ -49,10 +77,24 @@ export const initialLessons = [
     description: "Finde Silben und erkenne kurze Wörter schnell.",
     grade: 2,
     tasks: [
-      { id: 1, question: "Welches Wort hat 2 Silben?", options: ["Haus", "Kuchen", "Schule"], correct: 2, explanation: "Schu-le hat zwei Silben" },
+      { id: 1, question: "In welchem Wort steckt die Silbe 'schu-'?", options: ["Haus", "Schule", "Baum"], correct: 1, explanation: "Schule enthält die Silbe schu-" },
       { id: 2, question: "Welches Wort ist ein Nomen?", options: ["laufen", "Baum", "schnell"], correct: 1, explanation: "Baum ist ein Nomen" },
-      { id: 3, question: "Welche Silbe passt zu 'Lau-'?", options: ["-ne", "-fen", "-ter"], correct: 1, explanation: "Laufen ist ein passendes Wort" },
-      { id: 4, question: "Welches Wort ist richtig geschrieben?", options: ["Auto", "Aotu", "Autto"], correct: 0, explanation: "Auto ist richtig geschrieben" }
+      { id: 3, question: "Welcher Satz ist richtig geschrieben?", options: ["Der Hund bellt laut.", "Der Hund bellt laut", "Der Hund bellt laut!"], correct: 0, explanation: "Ein Aussagesatz endet mit einem Punkt" },
+      { id: 4, question: "Welches Wort passt zu der Aussage: 'Das ist ein Ort, an dem man lernen kann'?", options: ["Schule", "Küche", "Wiese"], correct: 0, explanation: "In der Schule lernt man" }
+    ]
+  },
+  {
+    id: 12,
+    title: "Wiederholung Klasse 4",
+    subject: "Deutsch",
+    category: "Wiederholung",
+    description: "Übe Satzbau, Wortarten und Lesetextverständnis.",
+    grade: 4,
+    tasks: [
+      { id: 1, question: "Welches Wort ist ein Adjektiv?", options: ["laufen", "schnell", "Kind"], correct: 1, explanation: "schnell beschreibt und ist ein Adjektiv" },
+      { id: 2, question: "Welcher Satz ist korrekt?", options: ["Wir gehen heute in den Park", "Wir gehen heute in den Park.", "Wir gehen heute in den Park!"], correct: 1, explanation: "Ein Aussagesatz endet mit einem Punkt" },
+      { id: 3, question: "Was ist ein Verb?", options: ["Tisch", "lesen", "Blume"], correct: 1, explanation: "lesen ist ein Verb" },
+      { id: 4, question: "Welches Wort ist ein Nomen?", options: ["springen", "Mädchen", "rot"], correct: 1, explanation: "Mädchen ist ein Nomen" }
     ]
   },
   {
@@ -63,7 +105,7 @@ export const initialLessons = [
     description: "Lerne, wie Sätze richtig enden und wie Nomen erkannt werden.",
     grade: 5,
     tasks: [
-      { id: 1, question: "Welche Satzzeichen passen am Ende?", options: [".", "!", "?"], correct: 0, explanation: "Ein normaler Aussagesatz endet mit einem Punkt" },
+      { id: 1, question: "Welche Satzzeichen passen zu einer Frage?", options: [".", "!", "?"], correct: 2, explanation: "Eine Frage endet mit einem Fragezeichen" },
       { id: 2, question: "Welches Wort ist ein Nomen?", options: ["springen", "Mädchen", "fröhlich"], correct: 1, explanation: "Mädchen ist ein Nomen" },
       { id: 3, question: "Welcher Satz ist korrekt?", options: ["Der Hund bellt.", "Der Hund bellt", "Der Hund bellt!"], correct: 0, explanation: "Ein Aussagesatz endet mit einem Punkt" },
       { id: 4, question: "Was ist ein Verb?", options: ["Haus", "laufen", "Blume"], correct: 1, explanation: "Laufen ist ein Verb" }
@@ -77,10 +119,10 @@ export const initialLessons = [
     description: "Erfahre, wie Wetter und Jahreszeiten sich verändern.",
     grade: 2,
     tasks: [
-      { id: 1, question: "Welche Jahreszeit ist kalt?", options: ["Sommer", "Winter", "Herbst"], correct: 1, explanation: "Im Winter ist es meist kalt" },
-      { id: 2, question: "Was fällt im Winter?", options: ["Schnee", "Sand", "Blätter"], correct: 0, explanation: "Im Winter kann Schnee fallen" },
-      { id: 3, question: "Wann scheint die Sonne am meisten?", options: ["Winter", "Sommer", "Herbst"], correct: 1, explanation: "Im Sommer scheint die Sonne oft länger" },
-      { id: 4, question: "Welche Jahreszeit bringt viele Blüten?", options: ["Frühling", "Winter", "Herbst"], correct: 0, explanation: "Im Frühling blühen viele Pflanzen" }
+      { id: 1, question: "Warum trägt man im Winter oft eine Jacke?", options: ["Weil es kalt ist", "Weil es heiß ist", "Weil es regnet"], correct: 0, explanation: "Im Winter ist es oft kalt" },
+      { id: 2, question: "Was fällt im Winter oft vom Himmel?", options: ["Schnee", "Sand", "Blätter"], correct: 0, explanation: "Im Winter kann Schnee fallen" },
+      { id: 3, question: "Welche Jahreszeit hat oft die meisten Blüten?", options: ["Winter", "Sommer", "Frühling"], correct: 2, explanation: "Im Frühling blühen viele Pflanzen" },
+      { id: 4, question: "Warum brauchen Pflanzen im Sommer mehr Wasser?", options: ["Weil es heißer ist", "Weil es dunkler ist", "Weil es kälter ist"], correct: 0, explanation: "Bei Hitze verdunstet mehr Wasser" }
     ]
   },
   {
@@ -91,10 +133,24 @@ export const initialLessons = [
     description: "Lerne etwas über Orte, Natur und Tiere in Sachsen.",
     grade: 5,
     tasks: [
-      { id: 1, question: "Wie heißt die Hauptstadt von Sachsen?", options: ["Leipzig", "Dresden", "Chemnitz"], correct: 1, explanation: "Die Hauptstadt von Sachsen ist Dresden" },
+      { id: 1, question: "Warum ist Dresden eine wichtige Stadt in Sachsen?", options: ["Weil es die Hauptstadt ist", "Weil es am Meer liegt", "Weil es ganz klein ist"], correct: 0, explanation: "Dresden ist die Hauptstadt von Sachsen" },
       { id: 2, question: "Welcher Fluss fließt durch Sachsen?", options: ["Nil", "Elbe", "Rhein"], correct: 1, explanation: "Die Elbe ist ein wichtiger Fluss in Sachsen" },
-      { id: 3, question: "Welches Tier lebt oft im Wald?", options: ["Känguru", "Hase", "Delfin"], correct: 1, explanation: "Ein Hase kann im Wald leben" },
-      { id: 4, question: "Was ist eine wichtige Naturressource in Sachsen?", options: ["Wüste", "Kohle", "Ozean"], correct: 1, explanation: "Kohle ist ein wichtiger Rohstoff" }
+      { id: 3, question: "Warum leben viele Tiere im Wald?", options: ["Weil es dort Schutz und Nahrung gibt", "Weil es dort immer heiß ist", "Weil es dort kein Wasser gibt"], correct: 0, explanation: "Wälder bieten Nahrung und Schutz" },
+      { id: 4, question: "Welche Rohstoffgewinnung ist in Sachsen historisch wichtig?", options: ["Kohle", "Gold", "Salz"], correct: 0, explanation: "Kohle ist ein wichtiger Rohstoff in Sachsen" }
+    ]
+  },
+  {
+    id: 13,
+    title: "Wiederholung Klasse 1",
+    subject: "Englisch",
+    category: "Wiederholung",
+    description: "Einfaches Wiederholen von Farben, Zahlen und Alltagswörtern.",
+    grade: 1,
+    tasks: [
+      { id: 1, question: "How do you say 'drei' in English?", options: ["one", "three", "five"], correct: 1, explanation: "three means drei" },
+      { id: 2, question: "What color is grass?", options: ["red", "green", "blue"], correct: 1, explanation: "Grass is green" },
+      { id: 3, question: "What is a dog?", options: ["an animal", "a car", "a chair"], correct: 0, explanation: "A dog is an animal" },
+      { id: 4, question: "How do you say 'Hallo'?", options: ["Hello", "Bye", "Please"], correct: 0, explanation: "Hello means Hallo" }
     ]
   },
   {
