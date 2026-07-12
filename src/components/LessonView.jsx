@@ -3,6 +3,13 @@ import React, { useState } from 'react';
 const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
   const [selectedSubject, setSelectedSubject] = useState('Alle');
 
+  const subjectStyles = {
+    Alle: { bg: '#eaf4ff', color: '#2f80ed' },
+    Mathe: { bg: '#fff3cd', color: '#b8860b' },
+    Deutsch: { bg: '#e8f5e9', color: '#2e7d32' },
+    Sachkunde: { bg: '#f3e5f5', color: '#7b1fa2' },
+    Englisch: { bg: '#ffe0b2', color: '#ef6c00' }
+  };
   const subjects = ['Alle', ...new Set(lessons.map(l => l.subject))];
   const filteredLessons = selectedSubject === 'Alle'
     ? lessons
@@ -11,8 +18,8 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
   return (
     <div style={styles.container}>
       <div style={styles.heroCard}>
-        <h2 style={styles.title}>🎓 Wähle dein nächstes Abenteuer</h2>
-        <p style={styles.subtitle}>Lerne spaßig in Mathe, Deutsch und Sachkunde – passend für Klasse 2 und 5.</p>
+        <h2 style={styles.title}>� Wähle dein nächstes Abenteuer</h2>
+        <p style={styles.subtitle}>Lerne spaßig in Mathe, Deutsch, Sachkunde und Englisch – passend für Klasse 2 und 5.</p>
       </div>
 
       <div style={styles.categoryFilter}>
@@ -43,7 +50,9 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
               }}
             >
               {isDueForReview && <div style={styles.dueLabel}>⏰ Wiederholen!</div>}
-              <div style={styles.subjectBadge}>{lesson.subject}</div>
+              <div style={{ ...styles.subjectBadge, backgroundColor: subjectStyles[lesson.subject]?.bg || '#eaf4ff', color: subjectStyles[lesson.subject]?.color || '#2f80ed' }}>
+                {lesson.subject}
+              </div>
               <h3 style={styles.lessonTitle}>{lesson.title}</h3>
               <p style={styles.lessonDesc}>{lesson.description}</p>
               <div style={styles.gradeLabel}>Klasse {lesson.grade}</div>
@@ -64,7 +73,8 @@ const styles = {
     borderRadius: '20px',
     padding: '24px',
     marginBottom: '20px',
-    textAlign: 'center'
+    textAlign: 'center',
+    boxShadow: '0 6px 16px rgba(0,0,0,0.08)'
   },
   title: {
     fontSize: '28px',
@@ -109,7 +119,8 @@ const styles = {
     cursor: 'pointer',
     transition: 'all 0.3s ease',
     position: 'relative',
-    boxShadow: '0 4px 8px rgba(0,0,0,0.05)'
+    boxShadow: '0 4px 8px rgba(0,0,0,0.05)',
+    transform: 'translateY(0)'
   },
   lessonCardDue: {
     backgroundColor: '#fff8dc',
@@ -128,8 +139,6 @@ const styles = {
   },
   subjectBadge: {
     display: 'inline-block',
-    backgroundColor: '#eaf4ff',
-    color: '#2f80ed',
     padding: '4px 10px',
     borderRadius: '999px',
     fontSize: '12px',

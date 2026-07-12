@@ -96,6 +96,34 @@ export const initialLessons = [
       { id: 3, question: "Welches Tier lebt oft im Wald?", options: ["Känguru", "Hase", "Delfin"], correct: 1, explanation: "Ein Hase kann im Wald leben" },
       { id: 4, question: "Was ist eine wichtige Naturressource in Sachsen?", options: ["Wüste", "Kohle", "Ozean"], correct: 1, explanation: "Kohle ist ein wichtiger Rohstoff" }
     ]
+  },
+  {
+    id: 8,
+    title: "Farben und Tiere",
+    subject: "Englisch",
+    category: "Wortschatz",
+    description: "Lerne einfache englische Wörter zu Farben und Tieren.",
+    grade: 2,
+    tasks: [
+      { id: 1, question: "What color is the sun?", options: ["blue", "yellow", "green"], correct: 1, explanation: "The sun is yellow." },
+      { id: 2, question: "What is a cat?", options: ["an animal", "a car", "a book"], correct: 0, explanation: "A cat is an animal." },
+      { id: 3, question: "How do you say 'rot' in English?", options: ["red", "blue", "green"], correct: 0, explanation: "red means rot." },
+      { id: 4, question: "Which animal says 'moo'?", options: ["dog", "cow", "bird"], correct: 1, explanation: "A cow says moo." }
+    ]
+  },
+  {
+    id: 9,
+    title: "Everyday English",
+    subject: "Englisch",
+    category: "Alltag",
+    description: "Übe einfache Sätze für den Alltag auf Englisch.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "How do you say 'Hallo' in English?", options: ["Hello", "Goodbye", "Please"], correct: 0, explanation: "Hello means Hallo." },
+      { id: 2, question: "What is the correct sentence?", options: ["I am happy.", "I am happy", "I am happy!"], correct: 0, explanation: "A simple sentence ends with a period." },
+      { id: 3, question: "Which word is a school item?", options: ["book", "tree", "river"], correct: 0, explanation: "A book is a school item." },
+      { id: 4, question: "What does 'please' mean?", options: ["bitte", "danke", "nein"], correct: 0, explanation: "Please means bitte." }
+    ]
   }
 ];
 
@@ -106,6 +134,56 @@ export const generateRandomTask = (lesson) => {
 };
 
 const getCurriculumTemplates = (subject, grade) => {
+  if (subject === 'Englisch') {
+    if (grade === 2) {
+      return [
+        {
+          title: 'Wortschatz und Farben',
+          description: 'Einfache englische Aufgaben zu Farben, Tieren und Alltagssprache.',
+          tasks: [
+            { question: 'What color is the sky?', options: ['red', 'blue', 'green'], correct: 1, explanation: 'The sky is blue.' },
+            { question: 'What animal says "moo"?', options: ['dog', 'cow', 'cat'], correct: 1, explanation: 'A cow says moo.' },
+            { question: 'How do you say "rot"?', options: ['red', 'green', 'yellow'], correct: 0, explanation: 'red means rot.' },
+            { question: 'Which word is a number?', options: ['three', 'tree', 'table'], correct: 0, explanation: 'three is a number.' }
+          ]
+        },
+        {
+          title: 'Einfaches Sprechen',
+          description: 'Spielerische Übungen zu Wörtern und kleinen Sätzen.',
+          tasks: [
+            { question: 'What is your name?', options: ['Mein Name ist...', 'Ich bin müde', 'Das ist ein Hund'], correct: 0, explanation: 'This is a common question about your name.' },
+            { question: 'What is a cat?', options: ['a color', 'an animal', 'a car'], correct: 1, explanation: 'A cat is an animal.' },
+            { question: 'How do you say "Hallo"?', options: ['Hello', 'Goodbye', 'Please'], correct: 0, explanation: 'Hello means Hallo.' },
+            { question: 'Which animal can fly?', options: ['bird', 'fish', 'dog'], correct: 0, explanation: 'A bird can fly.' }
+          ]
+        }
+      ];
+    }
+
+    return [
+      {
+        title: 'Alltag auf Englisch',
+        description: 'Lehrplannahe Übungen zu Alltagssprache und einfachen Sätzen.',
+        tasks: [
+          { question: 'How do you say "bitte"?', options: ['please', 'thanks', 'hello'], correct: 0, explanation: 'please means bitte.' },
+          { question: 'What is the correct sentence?', options: ['I am happy.', 'I am happy', 'I am happy!'], correct: 0, explanation: 'A simple sentence ends with a period.' },
+          { question: 'Which word is a school item?', options: ['book', 'tree', 'river'], correct: 0, explanation: 'A book is a school item.' },
+          { question: 'How do you ask for a name?', options: ['What is your name?', 'My name is', 'I am fine'], correct: 0, explanation: 'This is a common question about a name.' }
+        ]
+      },
+      {
+        title: 'Wortschatz und Schreiben',
+        description: 'Übungen zu Wörtern, Fragen und kurzen Sätzen.',
+        tasks: [
+          { question: 'Which word means "schön"?', options: ['beautiful', 'table', 'chair'], correct: 0, explanation: 'beautiful means schön.' },
+          { question: 'What do you say at the end of a question?', options: ['.', '!', '?'], correct: 2, explanation: 'A question ends with a question mark.' },
+          { question: 'Which word is a family member?', options: ['mother', 'book', 'window'], correct: 0, explanation: 'mother is a family member.' },
+          { question: 'What does "thank you" mean?', options: ['bitte', 'danke', 'tschüss'], correct: 1, explanation: 'thank you means danke.' }
+        ]
+      }
+    ];
+  }
+
   if (subject === 'Deutsch') {
     if (grade === 2) {
       return [
@@ -263,8 +341,9 @@ export const generateAdaptiveLesson = (progress, subject, grade) => {
   const taskCount = 4;
   const tasks = template.tasks.slice(0, taskCount).map((task, index) => ({ ...task, id: index + 1 }));
 
-  const titlePrefix = subject === 'Deutsch' ? 'Förderung Deutsch' : subject === 'Sachkunde' ? 'Förderung Sachkunde' : 'Förderung Mathe';
+  const titlePrefix = subject === 'Deutsch' ? 'Förderung Deutsch' : subject === 'Sachkunde' ? 'Förderung Sachkunde' : subject === 'Englisch' ? 'Förderung Englisch' : 'Förderung Mathe';
   const title = difficulty === 'leicht' ? `${titlePrefix} – Einstieg` : difficulty === 'mittel' ? `${titlePrefix} – Übung` : `${titlePrefix} – Vertiefung`;
+  const mixedTasks = [...tasks].sort(() => Math.random() - 0.5);
 
   return {
     id: Date.now() + Math.floor(Math.random() * 1000),
@@ -272,7 +351,7 @@ export const generateAdaptiveLesson = (progress, subject, grade) => {
     subject,
     grade,
     category: 'Förderung',
-    description: `${template.description} Diese Aufgaben wurden gezielt für die Förderung schwächerer Bereiche ausgewählt.`,
-    tasks
+    description: `${template.description} Diese Aufgaben wurden gezielt für die Förderung schwächerer Bereiche ausgewählt und automatisch im Schwierigkeitsgrad gemischt.`,
+    tasks: mixedTasks
   };
 };
