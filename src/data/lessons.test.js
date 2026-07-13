@@ -1,4 +1,4 @@
-import { initialLessons, generateAdaptiveLesson } from './lessons';
+import { initialLessons, generateAdaptiveLesson, generateMixedQuizLesson } from './lessons';
 
 describe('Lerninhalte', () => {
   it('enthält Lerninhalte für Mathematik, Deutsch und Sachkunde sowie für Klasse 2 und 5', () => {
@@ -17,5 +17,14 @@ describe('Lerninhalte', () => {
     expect(lesson.category).toBe('Lehrplan');
     expect(lesson.description).toContain('Lehrplan');
     expect(lesson.tasks.length).toBeGreaterThan(0);
+  });
+
+  it('erzeugt einen Mischquiz-Test aus mehreren Fächern', () => {
+    const lesson = generateMixedQuizLesson(2);
+
+    expect(lesson.subject).toBe('Mix');
+    expect(lesson.grade).toBe(2);
+    expect(lesson.tasks.length).toBeGreaterThan(0);
+    expect(new Set(lesson.tasks.map(task => task.sourceSubject)).size).toBeGreaterThan(1);
   });
 });

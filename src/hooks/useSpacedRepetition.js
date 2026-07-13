@@ -1,44 +1,46 @@
 import { useState, useEffect } from 'react';
 
+const STORAGE_KEY = 'mathProgress';
+const REVIEW_INTERVALS = {
+  easy: 7,
+  medium: 3,
+  hard: 1
+};
+
 export const useSpacedRepetition = () => {
   const [progress, setProgress] = useState(() => {
-    const saved = localStorage.getItem('mathProgress');
+    const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : {};
   });
 
-  // Speichern bei Änderungen
   useEffect(() => {
-    localStorage.setItem('mathProgress', JSON.stringify(progress));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   }, [progress]);
 
-  // Berechnet nächste Wiederholung basierend auf Schwierigkeit
-  const calculateNextReview = (lessonId, difficulty) => {
-    const intervals = {
-      easy: 7,      // 7 Tage
-      medium: 3,    // 3 Tage
-      hard: 1       // 1 Tag
-    };
-    const days = intervals[difficulty] || 3;
+  const calculateNextReview = (difficulty) => {
+    const days = REVIEW_INTERVALS[difficulty] || REVIEW_INTERVALS.medium;
     const nextDate = new Date();
     nextDate.setDate(nextDate.getDate() + days);
     return nextDate.toISOString();
   };
 
-  // Registriert eine Antwort
   const recordAnswer = (lessonId, correct, difficulty = 'medium') => {
-    setProgress(prev => ({
-      ...prev,
-      [lessonId]: {
-        attempts: (prev[lessonId]?.attempts || 0) + 1,
-        correct: (prev[lessonId]?.correct || 0) + (correct ? 1 : 0),
-        lastAttempt: new Date().toISOString(),
-        nextReview: calculateNextReview(lessonId, difficulty),
-        successRate: Math.round(
-          ((prev[lessonId]?.correct || 0) + (correct ? 1 : 0)) / 
-          ((prev[lessonId]?.attempts || 0) + 1) * 100
-        )
-      }
-    }));
+    setProgress(prev => {
+      const previousEntry = prev[lessonId] || {};
+      const attempts = (previousEntry.attempts || 0) + 1;
+      const correctAnswers = (previousEntry.correct || 0) + (correct ? 1 : 0);
+
+      return {
+        ...prev,
+        [lessonId]: {
+          attempts,
+          correct: correctAnswers,
+          lastAttempt: new Date().toISOString(),
+          nextReview: calculateNextReview(difficulty),
+          successRate: Math.round((correctAnswers / attempts) * 100)
+        }
+      };
+    });
   };
 
   // Gibt Lektionen zurück, die wiederholt werden müssen
@@ -80,12 +82,13 @@ export const useSpacedRepetition = () => {
     const weakest = weakAreas[0];
     if (weakest.subject === 'Deutsch') return 'Deutsch';
     if (weakest.subject === 'Sachkunde') return 'Sachkunde';
+    if (weakest.subject === 'Englisch') return 'Englisch';
     return 'Mathe';
   };
 
   const resetProgress = () => {
     setProgress({});
-    localStorage.removeItem('mathProgress');
+    localStorage.removeItem(STORAGE_KEY);
   };
 
   return {

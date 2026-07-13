@@ -18,7 +18,7 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
   return (
     <div style={styles.container}>
       <div style={styles.heroCard}>
-        <h2 style={styles.title}>� Wähle dein nächstes Abenteuer</h2>
+        <h2 style={styles.title}>🌟 Wähle dein nächstes Abenteuer</h2>
         <p style={styles.subtitle}>Lerne spaßig in Mathe, Deutsch, Sachkunde und Englisch – passend für Klasse 2 und 5.</p>
       </div>
 
@@ -26,6 +26,8 @@ const LessonView = ({ lessons, onSelectLesson, dueForReview }) => {
         {subjects.map(subject => (
           <button
             key={subject}
+            type="button"
+            aria-pressed={selectedSubject === subject}
             onClick={() => setSelectedSubject(subject)}
             style={{
               ...styles.categoryBtn,

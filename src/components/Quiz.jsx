@@ -13,18 +13,34 @@ const Quiz = ({ task, onAnswered, showExplanation = false }) => {
 
   const handleAnswer = (index) => {
     if (answered) return;
+
+    const isCorrect = index === task.correct;
     setSelectedAnswer(index);
     setAnswered(true);
-    
-    const isCorrect = index === task.correct;
     onAnswered(isCorrect, isCorrect ? 'easy' : 'hard');
-    
+
     if (showExplanation) {
       setShowExpl(true);
     }
   };
 
   const isCorrect = selectedAnswer === task.correct;
+
+  const getOptionButtonStyle = (index) => {
+    if (!answered) {
+      return styles.optionButton;
+    }
+
+    if (index === task.correct) {
+      return { ...styles.optionButton, ...styles.correctButton };
+    }
+
+    if (index === selectedAnswer) {
+      return { ...styles.optionButton, ...styles.wrongButton };
+    }
+
+    return { ...styles.optionButton, ...styles.disabledButton, opacity: 0.5 };
+  };
 
   return (
     <div style={styles.quizContainer}>
@@ -35,15 +51,10 @@ const Quiz = ({ task, onAnswered, showExplanation = false }) => {
           {task.options.map((option, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => handleAnswer(index)}
               disabled={answered}
-              style={{
-                ...styles.optionButton,
-                ...(answered && index === task.correct ? styles.correctButton : {}),
-                ...(answered && index === selectedAnswer && index !== task.correct ? styles.wrongButton : {}),
-                ...(answered && index !== selectedAnswer ? styles.disabledButton : {}),
-                opacity: answered && index !== selectedAnswer ? 0.5 : 1
-              }}
+              style={getOptionButtonStyle(index)}
             >
               {option}
             </button>
@@ -106,12 +117,12 @@ const styles = {
   },
   correctButton: {
     backgroundColor: '#2ecc71',
-    borderColor: '#27ae60',
+    border: '3px solid #27ae60',
     color: '#fff'
   },
   wrongButton: {
     backgroundColor: '#e74c3c',
-    borderColor: '#c0392b',
+    border: '3px solid #c0392b',
     color: '#fff'
   },
   disabledButton: {

@@ -236,6 +236,34 @@ export const initialLessons = [
       { id: 3, question: "How do you answer 'What is your name?'", options: ["My name is Anna.", "Blue is my name.", "Book is my name."], correct: 0, explanation: "This is a correct introduction." },
       { id: 4, question: "What is a good reply to 'Thank you'?", options: ["You're welcome.", "Bye-bye.", "Red."], correct: 0, explanation: "You're welcome is a polite response." }
     ]
+  },
+  {
+    id: 18,
+    title: "Klassenarbeit Englisch 5",
+    subject: "Englisch",
+    category: "Klassenarbeit",
+    description: "Übe typische Themen der 5. Klasse wie Schule, Familie und Freizeit.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "What is the plural of 'book'?", options: ["books", "bookes", "booksies"], correct: 0, explanation: "The plural of book is books." },
+      { id: 2, question: "Which word fits: 'My mother is my ...'?", options: ["friend", "family", "teacher"], correct: 1, explanation: "Mother belongs to the family." },
+      { id: 3, question: "What do you usually do at school?", options: ["I learn.", "I sleep.", "I swim."], correct: 0, explanation: "At school you learn." },
+      { id: 4, question: "Which sentence is correct?", options: ["We are friends.", "We is friends.", "We am friends."], correct: 0, explanation: "We are friends is grammatically correct." }
+    ]
+  },
+  {
+    id: 19,
+    title: "Freizeit und Hobbys",
+    subject: "Englisch",
+    category: "Freizeit",
+    description: "Lerne englische Wörter zu Hobbys und Freizeitaktivitäten.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "What do you do when you like music?", options: ["I listen to music.", "I cook dinner.", "I read a book."], correct: 0, explanation: "Listening to music fits hobbies." },
+      { id: 2, question: "Which hobby is about moving fast?", options: ["cycling", "sleeping", "painting"], correct: 0, explanation: "Cycling is a hobby involving movement." },
+      { id: 3, question: "What does 'play football' mean?", options: ["Fußball spielen", "Essen kochen", "Schlafen"], correct: 0, explanation: "Play football means Fußball spielen." },
+      { id: 4, question: "Which word is a hobby?", options: ["reading", "table", "window"], correct: 0, explanation: "Reading is a hobby." }
+    ]
   }
 ];
 
@@ -447,6 +475,37 @@ const getCurriculumTemplates = (subject, grade) => {
   ];
 };
 
+export const generateMixedQuizLesson = (grade) => {
+  const subjects = ['Mathe', 'Deutsch', 'Sachkunde', 'Englisch'];
+  const selectedSubjects = subjects.sort(() => Math.random() - 0.5).slice(0, 3);
+  const pooledTasks = [];
+
+  selectedSubjects.forEach(subject => {
+    const templates = getCurriculumTemplates(subject, grade);
+    const template = templates[0];
+    template.tasks.forEach((task, index) => {
+      pooledTasks.push({
+        ...task,
+        id: `${subject}-${index + 1}`,
+        sourceSubject: subject,
+        explanation: `${task.explanation} (${subject})`
+      });
+    });
+  });
+
+  const shuffledTasks = pooledTasks.sort(() => Math.random() - 0.5).slice(0, 6);
+
+  return {
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    title: 'Zufalls-Quiz: Alles drin',
+    subject: 'Mix',
+    grade,
+    category: 'Mix',
+    description: 'Eine spannende Mischung aus Mathe, Deutsch, Sachkunde und Englisch für kurze, abwechslungsreiche Runden.',
+    tasks: shuffledTasks
+  };
+};
+
 export const generateAdaptiveLesson = (progress, subject, grade) => {
   const averageSuccess = Object.values(progress).reduce((sum, entry) => sum + (entry?.successRate || 0), 0) / Math.max(1, Object.keys(progress).length);
   const difficulty = averageSuccess >= 70 ? 'fortgeschritten' : averageSuccess >= 40 ? 'mittel' : 'leicht';
@@ -464,7 +523,7 @@ export const generateAdaptiveLesson = (progress, subject, grade) => {
     title,
     subject,
     grade,
-    category: 'Förderung',
+    category: 'Lehrplan',
     description: `${template.description} Diese Aufgaben wurden gezielt für die Förderung schwächerer Bereiche ausgewählt und automatisch im Schwierigkeitsgrad gemischt.`,
     tasks: mixedTasks
   };

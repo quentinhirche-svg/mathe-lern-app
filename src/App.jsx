@@ -1,22 +1,38 @@
 import React, { useEffect, useState } from 'react';
-import { initialLessons, generateRandomTask, generateAdaptiveLesson } from './data/lessons';
+import { initialLessons, generateRandomTask, generateAdaptiveLesson, generateMixedQuizLesson } from './data/lessons';
 import { useSpacedRepetition } from './hooks/useSpacedRepetition';
 import LessonView from './components/LessonView';
 import Quiz from './components/Quiz';
 import ProgressTracker from './components/ProgressTracker';
 import './App.css';
+import { updateStreak } from './utils/streak';
+
+const DEFAULT_GRADE = 2;
+const VIEWS = {
+  welcome: 'welcome',
+  lessons: 'lessons',
+  quiz: 'quiz',
+  progress: 'progress',
+  collection: 'collection'
+};
+const STORAGE_KEYS = {
+  selectedGrade: 'selectedGrade',
+  customLessons: 'customLessons',
+  learningRewards: 'learningRewards'
+};
+const DEFAULT_REWARDS = { stars: 0, stickers: 0 };
 
 function App() {
   const [selectedGrade, setSelectedGrade] = useState(() => {
-    const saved = localStorage.getItem('selectedGrade');
-    return saved ? Number(saved) : 2;
+    const saved = localStorage.getItem(STORAGE_KEYS.selectedGrade);
+    return saved ? Number(saved) : DEFAULT_GRADE;
   });
-  const [gradePromptOpen, setGradePromptOpen] = useState(() => !localStorage.getItem('selectedGrade'));
+  const [gradePromptOpen, setGradePromptOpen] = useState(() => !localStorage.getItem(STORAGE_KEYS.selectedGrade));
   const [lessons, setLessons] = useState(() => {
-    const saved = localStorage.getItem('customLessons');
+    const saved = localStorage.getItem(STORAGE_KEYS.customLessons);
     return saved ? JSON.parse(saved) : initialLessons;
   });
-  const [currentView, setCurrentView] = useState('welcome');
+  const [currentView, setCurrentView] = useState(VIEWS.lessons);
   const [selectedLesson, setSelectedLesson] = useState(null);
   const [currentTask, setCurrentTask] = useState(null);
   const [score, setScore] = useState(0);
@@ -26,40 +42,60 @@ function App() {
   const [challengeScore, setChallengeScore] = useState(0);
   const [challengeRound, setChallengeRound] = useState(0);
   const [rewards, setRewards] = useState(() => {
-    const saved = localStorage.getItem('learningRewards');
-    return saved ? JSON.parse(saved) : { stars: 0, stickers: 0 };
+    const saved = localStorage.getItem(STORAGE_KEYS.learningRewards);
+    return saved ? JSON.parse(saved) : DEFAULT_REWARDS;
   });
   const [lastReward, setLastReward] = useState(null);
+  const [streak, setStreak] = useState(() => {
+    const saved = localStorage.getItem('learningStreak');
+    return saved ? JSON.parse(saved) : { streak: 0, lastActiveDate: null };
+  });
   const { progress, recordAnswer, getDueForReview, getWeakAreas, getSupportFocus, resetProgress } = useSpacedRepetition();
 
   useEffect(() => {
-    localStorage.setItem('customLessons', JSON.stringify(lessons));
+    localStorage.setItem(STORAGE_KEYS.customLessons, JSON.stringify(lessons));
   }, [lessons]);
 
   useEffect(() => {
-    localStorage.setItem('selectedGrade', String(selectedGrade));
+    localStorage.setItem(STORAGE_KEYS.selectedGrade, String(selectedGrade));
   }, [selectedGrade]);
 
   useEffect(() => {
-    localStorage.setItem('learningRewards', JSON.stringify(rewards));
+    localStorage.setItem(STORAGE_KEYS.learningRewards, JSON.stringify(rewards));
   }, [rewards]);
 
-  const handleSelectLesson = (lesson) => {
-    setSelectedLesson(lesson);
-    setCurrentTask(generateRandomTask(lesson));
-    setCurrentView('quiz');
+  useEffect(() => {
+    const today = new Date().toISOString().slice(0, 10);
+    setStreak(prev => {
+      const nextStreak = updateStreak(prev.streak, prev.lastActiveDate, today);
+      localStorage.setItem('learningStreak', JSON.stringify(nextStreak));
+      return nextStreak;
+    });
+  }, []);
+
+  const resetQuizState = () => {
+    setSelectedLesson(null);
+    setCurrentTask(null);
     setScore(0);
     setTotalTasks(0);
+    setShowCertificate(false);
     setChallengeMode(false);
     setChallengeScore(0);
     setChallengeRound(0);
   };
 
+  const handleSelectLesson = (lesson) => {
+    resetQuizState();
+    setSelectedLesson(lesson);
+    setCurrentTask(generateRandomTask(lesson));
+    setCurrentView(VIEWS.quiz);
+  };
+
   const handleSelectGrade = (grade) => {
     setSelectedGrade(grade);
     setGradePromptOpen(false);
-    setCurrentView('lessons');
-    localStorage.setItem('selectedGrade', String(grade));
+    setCurrentView(VIEWS.lessons);
+    localStorage.setItem(STORAGE_KEYS.selectedGrade, String(grade));
   };
 
   const startChallenge = () => {
@@ -74,14 +110,11 @@ function App() {
         { id: 4, question: 'Warum ist das Verständnis von Textaufgaben wichtig?', options: ['Weil man dann besser rechnen kann', 'Weil man dann schneller laufen kann', 'Weil man dann singen kann'], correct: 0, explanation: 'Textaufgaben erfordern Logik und Verständnis' }
       ]
     };
+    resetQuizState();
     setSelectedLesson(challengeLesson);
     setCurrentTask(challengeLesson.tasks[0]);
-    setCurrentView('quiz');
-    setScore(0);
-    setTotalTasks(0);
+    setCurrentView(VIEWS.quiz);
     setChallengeMode(true);
-    setChallengeScore(0);
-    setChallengeRound(0);
   };
 
   const handleAnswered = (isCorrect, difficulty) => {
@@ -106,7 +139,7 @@ function App() {
       }));
       setLastReward(rewardText);
       setTimeout(() => {
-        setCurrentView('lessons');
+        setCurrentView(VIEWS.lessons);
         setTimeout(() => setLastReward(null), 3500);
       }, 1800);
     } else {
@@ -121,7 +154,15 @@ function App() {
     const grade = selectedGrade;
     const newLesson = generateAdaptiveLesson(progress, subject, grade);
     setLessons(prev => [newLesson, ...prev]);
-    setCurrentView('lessons');
+    setCurrentView(VIEWS.lessons);
+  };
+
+  const startMixedQuiz = () => {
+    const mixedLesson = generateMixedQuizLesson(selectedGrade);
+    resetQuizState();
+    setSelectedLesson(mixedLesson);
+    setCurrentTask(mixedLesson.tasks[0]);
+    setCurrentView(VIEWS.quiz);
   };
 
   const gradeFilteredLessons = lessons.filter(lesson => lesson.grade === selectedGrade);
@@ -140,12 +181,8 @@ function App() {
   const handleResetProgress = () => {
     if (window.confirm('Möchtest du deine Ergebnisse wirklich zurücksetzen?')) {
       resetProgress();
-      setCurrentView('lessons');
-      setSelectedLesson(null);
-      setCurrentTask(null);
-      setScore(0);
-      setTotalTasks(0);
-      setShowCertificate(false);
+      resetQuizState();
+      setCurrentView(VIEWS.lessons);
     }
   };
 
@@ -165,8 +202,7 @@ function App() {
 
   return (
     <div style={styles.app}>
-      {currentView !== 'welcome' && (
-        <header style={styles.header}>
+      <header style={styles.header}>
           <h1 style={styles.headerTitle}>🌈 Lern-App Sachsen</h1>
           <p style={styles.headerSubtitle}>Für Kinder der Klassen 2 und 5 in Mathe, Deutsch, Sachkunde und Englisch – mit bunten, spielerischen Aufgaben</p>
         {weakAreas.length > 0 && (
@@ -191,6 +227,7 @@ function App() {
         <div style={styles.rewardBar}>
           <span>⭐ Sterne: {rewards.stars}</span>
           <span>🎯 Sticker: {rewards.stickers}</span>
+          <span>🔥 Streak: {streak.streak}</span>
         </div>
         {challengeMode && (
           <div style={styles.challengeBanner}>
@@ -213,20 +250,20 @@ function App() {
         </div>
           <div style={styles.navButtons}>
             <button
-              onClick={() => setCurrentView('lessons')}
-              style={{ ...styles.navBtn, ...(currentView === 'lessons' ? styles.navBtnActive : {}) }}
+              onClick={() => setCurrentView(VIEWS.lessons)}
+              style={{ ...styles.navBtn, ...(currentView === VIEWS.lessons ? styles.navBtnActive : {}) }}
             >
               📚 Lektionen
             </button>
             <button
-              onClick={() => setCurrentView('progress')}
-              style={{ ...styles.navBtn, ...(currentView === 'progress' ? styles.navBtnActive : {}) }}
+              onClick={() => setCurrentView(VIEWS.progress)}
+              style={{ ...styles.navBtn, ...(currentView === VIEWS.progress ? styles.navBtnActive : {}) }}
             >
               📊 Fortschritt
             </button>
             <button
-              onClick={() => setCurrentView('collection')}
-              style={{ ...styles.navBtn, ...(currentView === 'collection' ? styles.navBtnActive : {}) }}
+              onClick={() => setCurrentView(VIEWS.collection)}
+              style={{ ...styles.navBtn, ...(currentView === VIEWS.collection ? styles.navBtnActive : {}) }}
             >
               🎁 Sammlung
             </button>
@@ -236,9 +273,14 @@ function App() {
             >
               ✨ Neue Inhalte
             </button>
+            <button
+              onClick={startMixedQuiz}
+              style={styles.navBtn}
+            >
+              🧩 Misch-Quiz
+            </button>
           </div>
         </header>
-      )}
 
       <main style={styles.main}>
         {currentView === 'welcome' && (
