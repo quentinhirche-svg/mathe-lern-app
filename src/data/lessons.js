@@ -4,7 +4,7 @@ export const initialLessons = [
     title: "Zahlen bis 100",
     subject: "Mathe",
     category: "Rechnen",
-    description: "Übe Addition und Subtraktion mit kleinen Zahlen.",
+    description: "Übe Addition und Subtraktion im Zahlenraum bis 100, passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "Lina hat 18 Murmeln. Sie bekommt 7 dazu. Wie viele Murmeln hat sie dann?", options: [23, 24, 25], correct: 1, explanation: "18 + 7 = 25" },
@@ -32,7 +32,7 @@ export const initialLessons = [
     title: "Malreihen und Teile",
     subject: "Mathe",
     category: "Malnehmen",
-    description: "Lerne das kleine Einmaleins und einfache Teilaufgaben.",
+    description: "Lerne das kleine Einmaleins und einfache Teilaufgaben, typisch für die 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "In 4 Kartons liegen je 6 Äpfel. Wie viele Äpfel sind das insgesamt?", options: [20, 24, 28], correct: 1, explanation: "4 × 6 = 24" },
@@ -46,7 +46,7 @@ export const initialLessons = [
     title: "Große Zahlen rechnen",
     subject: "Mathe",
     category: "Rechnen",
-    description: "Übe Addition und Subtraktion mit Zahlen bis 1000.",
+    description: "Übe Addition, Subtraktion und Textaufgaben mit größeren Zahlen, passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Ein Fußballstadion hat 248 Sitzplätze. Am Samstag kommen 137 weitere Besucher dazu. Wie viele Besucher sind es insgesamt?", options: [375, 385, 395], correct: 1, explanation: "248 + 137 = 385" },
@@ -74,7 +74,7 @@ export const initialLessons = [
     title: "Silben und Wörter",
     subject: "Deutsch",
     category: "Lesen",
-    description: "Finde Silben und erkenne kurze Wörter schnell.",
+    description: "Finde Silben und erkenne kurze Wörter schnell – passend zum Deutschunterricht der 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "In welchem Wort steckt die Silbe 'schu-'?", options: ["Haus", "Schule", "Baum"], correct: 1, explanation: "Schule enthält die Silbe schu-" },
@@ -102,7 +102,7 @@ export const initialLessons = [
     title: "Satzzeichen und Nomen",
     subject: "Deutsch",
     category: "Schreiben",
-    description: "Lerne, wie Sätze richtig enden und wie Nomen erkannt werden.",
+    description: "Lerne, wie Sätze richtig enden und wie Nomen erkannt werden – typisch für die 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Welche Satzzeichen passen zu einer Frage?", options: [".", "!", "?"], correct: 2, explanation: "Eine Frage endet mit einem Fragezeichen" },
@@ -116,7 +116,7 @@ export const initialLessons = [
     title: "Wetter und Jahreszeiten",
     subject: "Sachkunde",
     category: "Natur",
-    description: "Erfahre, wie Wetter und Jahreszeiten sich verändern.",
+    description: "Erfahre, wie Wetter und Jahreszeiten sich verändern – passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "Warum trägt man im Winter oft eine Jacke?", options: ["Weil es kalt ist", "Weil es heiß ist", "Weil es regnet"], correct: 0, explanation: "Im Winter ist es oft kalt" },
@@ -130,7 +130,7 @@ export const initialLessons = [
     title: "Sachsen und Bayern entdecken",
     subject: "Sachkunde",
     category: "Region",
-    description: "Lerne etwas über Orte, Natur und Tiere in Sachsen und Bayern.",
+    description: "Lerne etwas über Orte, Natur und Tiere in Sachsen und Bayern – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Warum ist Dresden eine wichtige Stadt in Sachsen?", options: ["Weil es die Hauptstadt ist", "Weil es am Meer liegt", "Weil es ganz klein ist"], correct: 0, explanation: "Dresden ist die Hauptstadt von Sachsen" },
@@ -158,7 +158,7 @@ export const initialLessons = [
     title: "Farben und Tiere",
     subject: "Englisch",
     category: "Wortschatz",
-    description: "Lerne einfache englische Wörter zu Farben und Tieren.",
+    description: "Lerne einfache englische Wörter zu Farben und Tieren – passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "What color is the sun?", options: ["blue", "yellow", "green"], correct: 1, explanation: "The sun is yellow." },
@@ -172,7 +172,7 @@ export const initialLessons = [
     title: "Everyday English",
     subject: "Englisch",
     category: "Alltag",
-    description: "Übe einfache Sätze für den Alltag auf Englisch.",
+    description: "Übe einfache Sätze für den Alltag auf Englisch – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "How do you say 'Hallo' in English?", options: ["Hello", "Goodbye", "Please"], correct: 0, explanation: "Hello means Hallo." },
@@ -186,7 +186,7 @@ export const initialLessons = [
     title: "Zeit und Geld",
     subject: "Mathe",
     category: "Alltag",
-    description: "Löse Aufgaben zu Uhrzeit, Geld und kleinen Sachaufgaben.",
+    description: "Löse Aufgaben zu Uhrzeit, Geld und kleinen Sachaufgaben, typisch für die 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "Die Uhr zeigt 3:00. In einer Stunde ist es ...", options: ["2:00", "4:00", "5:00"], correct: 1, explanation: "Eine Stunde später ist es 4:00." },
@@ -200,7 +200,7 @@ export const initialLessons = [
     title: "Lesetext und Satzbau",
     subject: "Deutsch",
     category: "Lesen",
-    description: "Lese einen kurzen Text und ordne Sätze richtig zu.",
+    description: "Lese einen kurzen Text und ordne Sätze richtig zu – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Welcher Satz passt zu einem Bericht?", options: ["Es war ein sonniger Tag.", "Der Hund lief im Park.", "Die Kinder spielten im Garten."], correct: 2, explanation: "Ein Bericht beschreibt ein Geschehen." },
@@ -214,7 +214,7 @@ export const initialLessons = [
     title: "Sätze und Kommunikation",
     subject: "Englisch",
     category: "Sätze",
-    description: "Lerne einfache englische Sätze und kurze Gespräche.",
+    description: "Lerne einfache englische Sätze und kurze Gespräche – passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "Which sentence is correct?", options: ["I am happy.", "I happy am.", "I am happy!"], correct: 0, explanation: "This is a correct simple sentence." },
@@ -228,7 +228,7 @@ export const initialLessons = [
     title: "Dialoge und Alltag",
     subject: "Englisch",
     category: "Kommunikation",
-    description: "Übe Fragen, Antworten und kurze Gespräche im Alltag.",
+    description: "Übe Fragen, Antworten und kurze Gespräche im Alltag – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "What do you say when you want to be polite?", options: ["Please.", "Apple.", "House."], correct: 0, explanation: "Please is a polite word." },
@@ -242,7 +242,7 @@ export const initialLessons = [
     title: "Klassenarbeit Englisch 5",
     subject: "Englisch",
     category: "Klassenarbeit",
-    description: "Übe typische Themen der 5. Klasse wie Schule, Familie und Freizeit.",
+    description: "Übe typische Themen der 5. Klasse wie Schule, Familie, Freizeit und einfache Grammatik.",
     grade: 5,
     tasks: [
       { id: 1, question: "What is the plural of 'book'?", options: ["books", "bookes", "booksies"], correct: 0, explanation: "The plural of book is books." },
@@ -256,7 +256,7 @@ export const initialLessons = [
     title: "Freizeit und Hobbys",
     subject: "Englisch",
     category: "Freizeit",
-    description: "Lerne englische Wörter zu Hobbys und Freizeitaktivitäten.",
+    description: "Lerne englische Wörter zu Hobbys und Freizeitaktivitäten – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "What do you do when you like music?", options: ["I listen to music.", "I cook dinner.", "I read a book."], correct: 0, explanation: "Listening to music fits hobbies." },
@@ -268,6 +268,19 @@ export const initialLessons = [
 ];
 
 export const lessons = initialLessons;
+
+export const mergeLessons = (storedLessons = [], defaults = initialLessons) => {
+  const defaultMap = new Map(defaults.map(lesson => [lesson.id, lesson]));
+  const merged = [...storedLessons];
+
+  defaults.forEach(lesson => {
+    if (!merged.some(item => item.id === lesson.id)) {
+      merged.push(lesson);
+    }
+  });
+
+  return merged.map(lesson => defaultMap.get(lesson.id) || lesson);
+};
 
 export const generateRandomTask = (lesson) => {
   return lesson.tasks[Math.floor(Math.random() * lesson.tasks.length)];

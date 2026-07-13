@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { initialLessons, generateRandomTask, generateAdaptiveLesson, generateMixedQuizLesson } from './data/lessons';
+import { initialLessons, generateRandomTask, generateAdaptiveLesson, generateMixedQuizLesson, mergeLessons } from './data/lessons';
 import { useSpacedRepetition } from './hooks/useSpacedRepetition';
 import LessonView from './components/LessonView';
 import Quiz from './components/Quiz';
@@ -30,7 +30,8 @@ function App() {
   const [gradePromptOpen, setGradePromptOpen] = useState(() => !localStorage.getItem(STORAGE_KEYS.selectedGrade));
   const [lessons, setLessons] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.customLessons);
-    return saved ? JSON.parse(saved) : initialLessons;
+    const parsed = saved ? JSON.parse(saved) : [];
+    return mergeLessons(parsed, initialLessons);
   });
   const [currentView, setCurrentView] = useState(VIEWS.lessons);
   const [selectedLesson, setSelectedLesson] = useState(null);
