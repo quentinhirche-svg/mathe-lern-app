@@ -4,7 +4,7 @@ export const initialLessons = [
     title: "Zahlen bis 100",
     subject: "Mathe",
     category: "Rechnen",
-    description: "Übe Addition und Subtraktion mit kleinen Zahlen.",
+    description: "Übe Addition und Subtraktion im Zahlenraum bis 100, passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "Lina hat 18 Murmeln. Sie bekommt 7 dazu. Wie viele Murmeln hat sie dann?", options: [23, 24, 25], correct: 1, explanation: "18 + 7 = 25" },
@@ -32,7 +32,7 @@ export const initialLessons = [
     title: "Malreihen und Teile",
     subject: "Mathe",
     category: "Malnehmen",
-    description: "Lerne das kleine Einmaleins und einfache Teilaufgaben.",
+    description: "Lerne das kleine Einmaleins und einfache Teilaufgaben, typisch für die 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "In 4 Kartons liegen je 6 Äpfel. Wie viele Äpfel sind das insgesamt?", options: [20, 24, 28], correct: 1, explanation: "4 × 6 = 24" },
@@ -46,7 +46,7 @@ export const initialLessons = [
     title: "Große Zahlen rechnen",
     subject: "Mathe",
     category: "Rechnen",
-    description: "Übe Addition und Subtraktion mit Zahlen bis 1000.",
+    description: "Übe Addition, Subtraktion und Textaufgaben mit größeren Zahlen, passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Ein Fußballstadion hat 248 Sitzplätze. Am Samstag kommen 137 weitere Besucher dazu. Wie viele Besucher sind es insgesamt?", options: [375, 385, 395], correct: 1, explanation: "248 + 137 = 385" },
@@ -74,7 +74,7 @@ export const initialLessons = [
     title: "Silben und Wörter",
     subject: "Deutsch",
     category: "Lesen",
-    description: "Finde Silben und erkenne kurze Wörter schnell.",
+    description: "Finde Silben und erkenne kurze Wörter schnell – passend zum Deutschunterricht der 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "In welchem Wort steckt die Silbe 'schu-'?", options: ["Haus", "Schule", "Baum"], correct: 1, explanation: "Schule enthält die Silbe schu-" },
@@ -102,7 +102,7 @@ export const initialLessons = [
     title: "Satzzeichen und Nomen",
     subject: "Deutsch",
     category: "Schreiben",
-    description: "Lerne, wie Sätze richtig enden und wie Nomen erkannt werden.",
+    description: "Lerne, wie Sätze richtig enden und wie Nomen erkannt werden – typisch für die 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Welche Satzzeichen passen zu einer Frage?", options: [".", "!", "?"], correct: 2, explanation: "Eine Frage endet mit einem Fragezeichen" },
@@ -116,7 +116,7 @@ export const initialLessons = [
     title: "Wetter und Jahreszeiten",
     subject: "Sachkunde",
     category: "Natur",
-    description: "Erfahre, wie Wetter und Jahreszeiten sich verändern.",
+    description: "Erfahre, wie Wetter und Jahreszeiten sich verändern – passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "Warum trägt man im Winter oft eine Jacke?", options: ["Weil es kalt ist", "Weil es heiß ist", "Weil es regnet"], correct: 0, explanation: "Im Winter ist es oft kalt" },
@@ -127,16 +127,16 @@ export const initialLessons = [
   },
   {
     id: 7,
-    title: "Sachsen entdecken",
+    title: "Sachsen und Bayern entdecken",
     subject: "Sachkunde",
     category: "Region",
-    description: "Lerne etwas über Orte, Natur und Tiere in Sachsen.",
+    description: "Lerne etwas über Orte, Natur und Tiere in Sachsen und Bayern – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "Warum ist Dresden eine wichtige Stadt in Sachsen?", options: ["Weil es die Hauptstadt ist", "Weil es am Meer liegt", "Weil es ganz klein ist"], correct: 0, explanation: "Dresden ist die Hauptstadt von Sachsen" },
       { id: 2, question: "Welcher Fluss fließt durch Sachsen?", options: ["Nil", "Elbe", "Rhein"], correct: 1, explanation: "Die Elbe ist ein wichtiger Fluss in Sachsen" },
-      { id: 3, question: "Warum leben viele Tiere im Wald?", options: ["Weil es dort Schutz und Nahrung gibt", "Weil es dort immer heiß ist", "Weil es dort kein Wasser gibt"], correct: 0, explanation: "Wälder bieten Nahrung und Schutz" },
-      { id: 4, question: "Welche Rohstoffgewinnung ist in Sachsen historisch wichtig?", options: ["Kohle", "Gold", "Salz"], correct: 0, explanation: "Kohle ist ein wichtiger Rohstoff in Sachsen" }
+      { id: 3, question: "Welche Stadt ist die Hauptstadt von Bayern?", options: ["Leipzig", "München", "Köln"], correct: 1, explanation: "München ist die Hauptstadt von Bayern" },
+      { id: 4, question: "Welcher Bundesstaat ist besonders bekannt für die Alpen?", options: ["Bayern", "Sachsen", "Berlin"], correct: 0, explanation: "Bayern ist bekannt für die Alpen" }
     ]
   },
   {
@@ -158,7 +158,7 @@ export const initialLessons = [
     title: "Farben und Tiere",
     subject: "Englisch",
     category: "Wortschatz",
-    description: "Lerne einfache englische Wörter zu Farben und Tieren.",
+    description: "Lerne einfache englische Wörter zu Farben und Tieren – passend zur 2. Klasse.",
     grade: 2,
     tasks: [
       { id: 1, question: "What color is the sun?", options: ["blue", "yellow", "green"], correct: 1, explanation: "The sun is yellow." },
@@ -172,7 +172,7 @@ export const initialLessons = [
     title: "Everyday English",
     subject: "Englisch",
     category: "Alltag",
-    description: "Übe einfache Sätze für den Alltag auf Englisch.",
+    description: "Übe einfache Sätze für den Alltag auf Englisch – passend zur 5. Klasse.",
     grade: 5,
     tasks: [
       { id: 1, question: "How do you say 'Hallo' in English?", options: ["Hello", "Goodbye", "Please"], correct: 0, explanation: "Hello means Hallo." },
@@ -180,10 +180,107 @@ export const initialLessons = [
       { id: 3, question: "Which word is a school item?", options: ["book", "tree", "river"], correct: 0, explanation: "A book is a school item." },
       { id: 4, question: "What does 'please' mean?", options: ["bitte", "danke", "nein"], correct: 0, explanation: "Please means bitte." }
     ]
+  },
+  {
+    id: 14,
+    title: "Zeit und Geld",
+    subject: "Mathe",
+    category: "Alltag",
+    description: "Löse Aufgaben zu Uhrzeit, Geld und kleinen Sachaufgaben, typisch für die 2. Klasse.",
+    grade: 2,
+    tasks: [
+      { id: 1, question: "Die Uhr zeigt 3:00. In einer Stunde ist es ...", options: ["2:00", "4:00", "5:00"], correct: 1, explanation: "Eine Stunde später ist es 4:00." },
+      { id: 2, question: "Ein Eis kostet 2 Euro. Zwei Eiswaffeln kosten ...", options: ["3 Euro", "4 Euro", "5 Euro"], correct: 1, explanation: "2 + 2 = 4 Euro." },
+      { id: 3, question: "Mara hat 10 Euro. Sie gibt 3 Euro aus. Wie viel bleibt übrig?", options: ["6 Euro", "7 Euro", "8 Euro"], correct: 1, explanation: "10 - 3 = 7 Euro." },
+      { id: 4, question: "Wie viele Viertelstunden sind in 1 Stunde?", options: ["2", "3", "4"], correct: 2, explanation: "Vier Viertelstunden sind eine Stunde." }
+    ]
+  },
+  {
+    id: 15,
+    title: "Lesetext und Satzbau",
+    subject: "Deutsch",
+    category: "Lesen",
+    description: "Lese einen kurzen Text und ordne Sätze richtig zu – passend zur 5. Klasse.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "Welcher Satz passt zu einem Bericht?", options: ["Es war ein sonniger Tag.", "Der Hund lief im Park.", "Die Kinder spielten im Garten."], correct: 2, explanation: "Ein Bericht beschreibt ein Geschehen." },
+      { id: 2, question: "Welches Wort ist ein Adjektiv?", options: ["rot", "laufen", "Mädchen"], correct: 0, explanation: "rot beschreibt etwas und ist ein Adjektiv." },
+      { id: 3, question: "Welcher Satz ist korrekt?", options: ["Wir gehen in die Schule.", "Wir gehen in die Schule", "Wir gehen in die Schule!"], correct: 0, explanation: "Ein Aussagesatz endet mit einem Punkt." },
+      { id: 4, question: "Was ist die Aufgabe eines Lesetextes?", options: ["Etwas erklären", "Nur singen", "Nur springen"], correct: 0, explanation: "Ein Lesetext informiert oder erklärt etwas." }
+    ]
+  },
+  {
+    id: 16,
+    title: "Sätze und Kommunikation",
+    subject: "Englisch",
+    category: "Sätze",
+    description: "Lerne einfache englische Sätze und kurze Gespräche – passend zur 2. Klasse.",
+    grade: 2,
+    tasks: [
+      { id: 1, question: "Which sentence is correct?", options: ["I am happy.", "I happy am.", "I am happy!"], correct: 0, explanation: "This is a correct simple sentence." },
+      { id: 2, question: "What do you say when you meet someone?", options: ["Hello!", "Goodbye!", "Sleep!"], correct: 0, explanation: "Hello is a common greeting." },
+      { id: 3, question: "How do you ask for a name?", options: ["What is your name?", "My name is blue.", "I am a book."], correct: 0, explanation: "This is the right question for asking someone's name." },
+      { id: 4, question: "Which answer fits 'How are you?'", options: ["I am fine.", "A red apple.", "The sun is yellow."], correct: 0, explanation: "I am fine is a good answer to how are you." }
+    ]
+  },
+  {
+    id: 17,
+    title: "Dialoge und Alltag",
+    subject: "Englisch",
+    category: "Kommunikation",
+    description: "Übe Fragen, Antworten und kurze Gespräche im Alltag – passend zur 5. Klasse.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "What do you say when you want to be polite?", options: ["Please.", "Apple.", "House."], correct: 0, explanation: "Please is a polite word." },
+      { id: 2, question: "Which sentence is a good question?", options: ["Where is the school?", "The school is big.", "School is nice."], correct: 0, explanation: "This asks for information and is a real question." },
+      { id: 3, question: "How do you answer 'What is your name?'", options: ["My name is Anna.", "Blue is my name.", "Book is my name."], correct: 0, explanation: "This is a correct introduction." },
+      { id: 4, question: "What is a good reply to 'Thank you'?", options: ["You're welcome.", "Bye-bye.", "Red."], correct: 0, explanation: "You're welcome is a polite response." }
+    ]
+  },
+  {
+    id: 18,
+    title: "Klassenarbeit Englisch 5",
+    subject: "Englisch",
+    category: "Klassenarbeit",
+    description: "Übe typische Themen der 5. Klasse wie Schule, Familie, Freizeit und einfache Grammatik.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "What is the plural of 'book'?", options: ["books", "bookes", "booksies"], correct: 0, explanation: "The plural of book is books." },
+      { id: 2, question: "Which word fits: 'My mother is my ...'?", options: ["friend", "family", "teacher"], correct: 1, explanation: "Mother belongs to the family." },
+      { id: 3, question: "What do you usually do at school?", options: ["I learn.", "I sleep.", "I swim."], correct: 0, explanation: "At school you learn." },
+      { id: 4, question: "Which sentence is correct?", options: ["We are friends.", "We is friends.", "We am friends."], correct: 0, explanation: "We are friends is grammatically correct." }
+    ]
+  },
+  {
+    id: 19,
+    title: "Freizeit und Hobbys",
+    subject: "Englisch",
+    category: "Freizeit",
+    description: "Lerne englische Wörter zu Hobbys und Freizeitaktivitäten – passend zur 5. Klasse.",
+    grade: 5,
+    tasks: [
+      { id: 1, question: "What do you do when you like music?", options: ["I listen to music.", "I cook dinner.", "I read a book."], correct: 0, explanation: "Listening to music fits hobbies." },
+      { id: 2, question: "Which hobby is about moving fast?", options: ["cycling", "sleeping", "painting"], correct: 0, explanation: "Cycling is a hobby involving movement." },
+      { id: 3, question: "What does 'play football' mean?", options: ["Fußball spielen", "Essen kochen", "Schlafen"], correct: 0, explanation: "Play football means Fußball spielen." },
+      { id: 4, question: "Which word is a hobby?", options: ["reading", "table", "window"], correct: 0, explanation: "Reading is a hobby." }
+    ]
   }
 ];
 
 export const lessons = initialLessons;
+
+export const mergeLessons = (storedLessons = [], defaults = initialLessons) => {
+  const defaultMap = new Map(defaults.map(lesson => [lesson.id, lesson]));
+  const merged = [...storedLessons];
+
+  defaults.forEach(lesson => {
+    if (!merged.some(item => item.id === lesson.id)) {
+      merged.push(lesson);
+    }
+  });
+
+  return merged.map(lesson => defaultMap.get(lesson.id) || lesson);
+};
 
 export const generateRandomTask = (lesson) => {
   return lesson.tasks[Math.floor(Math.random() * lesson.tasks.length)];
@@ -210,7 +307,8 @@ const getCurriculumTemplates = (subject, grade) => {
             { question: 'What is your name?', options: ['Mein Name ist...', 'Ich bin müde', 'Das ist ein Hund'], correct: 0, explanation: 'This is a common question about your name.' },
             { question: 'What is a cat?', options: ['a color', 'an animal', 'a car'], correct: 1, explanation: 'A cat is an animal.' },
             { question: 'How do you say "Hallo"?', options: ['Hello', 'Goodbye', 'Please'], correct: 0, explanation: 'Hello means Hallo.' },
-            { question: 'Which animal can fly?', options: ['bird', 'fish', 'dog'], correct: 0, explanation: 'A bird can fly.' }
+            { question: 'Which animal can fly?', options: ['bird', 'fish', 'dog'], correct: 0, explanation: 'A bird can fly.' },
+            { question: 'How do you answer "How are you?"?', options: ['I am fine.', 'The sky is blue.', 'A dog is small.'], correct: 0, explanation: 'I am fine is a natural response.' }
           ]
         }
       ];
@@ -234,7 +332,8 @@ const getCurriculumTemplates = (subject, grade) => {
           { question: 'Which word means "schön"?', options: ['beautiful', 'table', 'chair'], correct: 0, explanation: 'beautiful means schön.' },
           { question: 'What do you say at the end of a question?', options: ['.', '!', '?'], correct: 2, explanation: 'A question ends with a question mark.' },
           { question: 'Which word is a family member?', options: ['mother', 'book', 'window'], correct: 0, explanation: 'mother is a family member.' },
-          { question: 'What does "thank you" mean?', options: ['bitte', 'danke', 'tschüss'], correct: 1, explanation: 'thank you means danke.' }
+          { question: 'What does "thank you" mean?', options: ['bitte', 'danke', 'tschüss'], correct: 1, explanation: 'thank you means danke.' },
+          { question: 'What is a polite reply to "Thank you"?', options: ['You are welcome.', 'Blue sky.', 'A dog.', ], correct: 0, explanation: 'You are welcome is a polite reply.' }
         ]
       }
     ];
@@ -389,6 +488,37 @@ const getCurriculumTemplates = (subject, grade) => {
   ];
 };
 
+export const generateMixedQuizLesson = (grade) => {
+  const subjects = ['Mathe', 'Deutsch', 'Sachkunde', 'Englisch'];
+  const selectedSubjects = subjects.sort(() => Math.random() - 0.5).slice(0, 3);
+  const pooledTasks = [];
+
+  selectedSubjects.forEach(subject => {
+    const templates = getCurriculumTemplates(subject, grade);
+    const template = templates[0];
+    template.tasks.forEach((task, index) => {
+      pooledTasks.push({
+        ...task,
+        id: `${subject}-${index + 1}`,
+        sourceSubject: subject,
+        explanation: `${task.explanation} (${subject})`
+      });
+    });
+  });
+
+  const shuffledTasks = pooledTasks.sort(() => Math.random() - 0.5).slice(0, 6);
+
+  return {
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    title: 'Zufalls-Quiz: Alles drin',
+    subject: 'Mix',
+    grade,
+    category: 'Mix',
+    description: 'Eine spannende Mischung aus Mathe, Deutsch, Sachkunde und Englisch für kurze, abwechslungsreiche Runden.',
+    tasks: shuffledTasks
+  };
+};
+
 export const generateAdaptiveLesson = (progress, subject, grade) => {
   const averageSuccess = Object.values(progress).reduce((sum, entry) => sum + (entry?.successRate || 0), 0) / Math.max(1, Object.keys(progress).length);
   const difficulty = averageSuccess >= 70 ? 'fortgeschritten' : averageSuccess >= 40 ? 'mittel' : 'leicht';
@@ -406,7 +536,7 @@ export const generateAdaptiveLesson = (progress, subject, grade) => {
     title,
     subject,
     grade,
-    category: 'Förderung',
+    category: 'Lehrplan',
     description: `${template.description} Diese Aufgaben wurden gezielt für die Förderung schwächerer Bereiche ausgewählt und automatisch im Schwierigkeitsgrad gemischt.`,
     tasks: mixedTasks
   };
